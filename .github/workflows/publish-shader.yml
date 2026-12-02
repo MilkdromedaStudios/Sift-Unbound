@@ -1,0 +1,43 @@
+# Publishes one release's shader pack (Sifter's Originals) to its Modrinth project, on its own: no mod upload, no
+# CurseForge, no GitHub release. Every normal release already does this (release.yml); use this to catch up a release
+# made before the shader project existed, or to retry. Actions tab -> publish-shader -> Run workflow.
+name: publish-shader
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version whose shader pack to publish (e.g. 0.5.0); the tag v<version> must exist
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v${{ inputs.version }}
+      - name: Build the shader pack
+        run: python3 tools/build_shaderpack.py
+      - name: Release notes
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          awk -v v="$VERSION" '$0 ~ "^## \\[?"v"\\]?" {on=1; next} on && /^## / {exit} on {print}' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then echo "See CHANGELOG.md" > release-notes.md; fi
+      - name: Checkout the current publisher
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: current
+      - name: Publish to Modrinth
+        env:
+          MODRINTH_API_KEY: ${{ secrets.MODRINTH_API_KEY }}
+          MODRINTH_PROJECT: ${{ vars.MODRINTH_SHADER_PROJECT || 'WrFmeDYx' }}  # Sifter's Originals on Modrinth
+          VERSION: ${{ inputs.version }}
+        run: |
+          python3 current/tools/publish_modrinth.py --shader --version "$VERSION" \
+            --jar "$(ls build/shaderpack/*.zip)" --changelog release-notes.md
