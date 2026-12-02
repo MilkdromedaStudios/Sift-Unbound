@@ -11,6 +11,8 @@ uniform float fogEnd;
 uniform float rainStrength;
 uniform int worldTime;
 uniform int isEyeInWater;
+uniform float frameTimeCounter;
+uniform mat4 gbufferModelViewInverse;
 
 varying vec2 texcoord;
 varying vec2 lmcoord;
@@ -18,10 +20,10 @@ varying vec4 glcolor;
 varying vec3 viewPos;
 varying vec3 worldNormal;
 
+#include "/lib/endsky.glsl"
 #include "/lib/light.glsl"
 #include "/lib/sky.glsl"
 
-/* DRAWBUFFERS:0 */
 void main() {
 #if defined PROGRAM_BASIC || defined PROGRAM_SKYBASIC
 	vec4 c = glcolor;
@@ -31,7 +33,9 @@ void main() {
 
 #if defined PROGRAM_SKYBASIC
 	// a gradient sky built from the game's own sky and fog colours, with a glow around the sun
-	#if defined DIM_NETHER || defined DIM_END
+	#if defined DIM_END
+	c.rgb = endSky(normalize(mat3(gbufferModelViewInverse) * normalize(viewPos)));
+	#elif defined DIM_NETHER
 	c.rgb = toLinear(c.rgb) * 1.2;
 	#else
 	c.rgb = skyGradient(normalize(viewPos));

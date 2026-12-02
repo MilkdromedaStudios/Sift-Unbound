@@ -14,6 +14,8 @@ uniform int worldTime;
 uniform int isEyeInWater;
 uniform vec4 entityColor;
 uniform vec3 skyColor;
+uniform mat4 gbufferModelView;
+uniform mat4 gbufferModelViewInverse;
 
 varying vec2 texcoord;
 varying vec2 lmcoord;
@@ -25,8 +27,10 @@ varying float blockId;
 varying vec3 worldPos;
 uniform float frameTimeCounter;
 
+#include "/lib/endsky.glsl"
 #include "/lib/light.glsl"
 #include "/lib/sky.glsl"
+#include "/lib/water.glsl"
 
 #if defined SHADOWS && defined HAS_SHADOWS
 float shadowAt(vec4 sp) {
@@ -52,7 +56,7 @@ float shadowAt(vec4 sp) {
 }
 #endif
 
-/* DRAWBUFFERS:0 */
+// (each generated wrapper says which buffers this writes: water also writes its normal to colortex2)
 void main() {
 	vec4 albedo = texture2D(gtexture, texcoord) * glcolor;
 #ifdef PROGRAM_WATER
@@ -74,6 +78,14 @@ void main() {
 		albedo.rgb = mix(albedo.rgb, albedo.rgb * (0.55 + film * 0.9) + film * 0.06, 0.6);
 		albedo.a = max(albedo.a, 0.9);
 	}
+	bool isWater = blockId == 10030.0;
+	bool isLiquid = isWater || blockId == 10020.0;
+	#ifdef WATER_FOG
+	if (isWater && isEyeInWater == 0) { // clearer water: the depth tint is added later, by how deep it really is
+		albedo.rgb = mix(albedo.rgb, albedo.rgb * vec3(0.55, 0.85, 1.0), 0.5);
+		albedo.a *= 0.45;
+	}
+	#endif
 #endif
 
 	vec3 direct, ambient;
@@ -82,6 +94,14 @@ void main() {
 	float blockL = lmcoord.x;
 
 	vec3 n = normalize(normal);
+#if defined PROGRAM_WATER && defined WATER_WAVES
+	if (isLiquid && (mat3(gbufferModelViewInverse) * n).y > 0.5) { // the tops of water and ichor ripple
+		float slow = blockId == 10020.0 ? 0.6 : 1.0;
+		float t = frameTimeCounter * slow * (1.0 + rainStrength * 0.6);
+		vec3 wn = waveNormal(worldPos.xz * slow, t, 0.16 * WAVE_HEIGHT * (1.0 + rainStrength));
+		n = normalize(mat3(gbufferModelView) * wn);
+	}
+#endif
 	vec3 l = normalize(shadowLightPosition);
 	float ndl = max(dot(n, l), 0.0);
 	bool foliage = blockId >= 10000.0 && blockId <= 10002.0;
@@ -125,12 +145,17 @@ void main() {
 #ifdef WATER_SHINE
 #if defined PROGRAM_WATER && !defined DIM_NETHER
 	vec3 r = reflect(normalize(viewPos), n);
-	float spec = pow(max(dot(r, l), 0.0), 80.0) * shadow * smoothstep(0.3, 0.8, skyL);
+	float spec = (pow(max(dot(r, l), 0.0), 120.0) * 2.5 + pow(max(dot(r, l), 0.0), 12.0) * 0.08) * shadow * smoothstep(0.3, 0.8, skyL);
 	color += direct * spec * 1.5;
-	// the sky reflects in the surface, most at grazing angles
 	float fresnel = pow(1.0 - max(dot(-normalize(viewPos), n), 0.0), 4.0);
-	color = mix(color, skyGradient(r) * 0.9, fresnel * 0.7 * smoothstep(0.3, 0.8, skyL));
-	albedo.a = mix(albedo.a, 1.0, max(spec, fresnel * 0.6));
+	#ifdef WATER_REFLECTIONS
+	if (!isLiquid) { // water and ichor get real reflections later; glass and ice just reflect the sky
+		color = mix(color, skyFor(r) * 0.9, fresnel * 0.5 * smoothstep(0.3, 0.8, skyL));
+	}
+	#else
+	color = mix(color, skyFor(r) * 0.9, fresnel * 0.7 * smoothstep(0.3, 0.8, skyL));
+	#endif
+	albedo.a = mix(albedo.a, 1.0, max(min(spec, 1.0), fresnel * 0.3));
 #endif
 #endif
 
@@ -138,4 +163,9 @@ void main() {
 	color = applyFog(color, viewPos);
 
 	gl_FragData[0] = vec4(color, albedo.a);
+#ifdef PROGRAM_WATER
+	// for the composite pass: which liquid this is (1 = water, 0.5 = ichor, 0 = glass and the like), its surface
+	// normal and how much sky it sees
+	gl_FragData[1] = vec4(encodeNormal(n), skyL, isWater ? 1.0 : blockId == 10020.0 ? 0.5 : 0.0);
+#endif
 }

@@ -1,4 +1,4 @@
-// Light colours for each dimension. Expects: sunPosition, upPosition, worldTime, rainStrength, fogColor.
+// Light colours for each dimension. Expects: sunPosition, upPosition, worldTime, rainStrength, fogColor, and endsky.glsl.
 
 // The Sift's three tides (8000 ticks each, as in the mod): Flow (teal-white), Endure (deep blue), Thrive (salmon-gold).
 void siftTide(out vec3 direct, out vec3 ambient) {
@@ -13,13 +13,20 @@ void siftTide(out vec3 direct, out vec3 ambient) {
 	ambient = mix(mix(mix(flowA, endureA, toEndure), thriveA, toThrive), flowA, toFlow);
 }
 
+// How strongly the Endure tide holds the Sift right now (0..1).
+float siftEndure() {
+	float t = mod(float(worldTime), 24000.0);
+	return smoothstep(7400.0, 8600.0, t) * (1.0 - smoothstep(15400.0, 16600.0, t));
+}
+
 void lightColors(out vec3 direct, out vec3 ambient) {
 #if defined DIM_NETHER
 	direct = vec3(0.0);
 	ambient = toLinear(fogColor) * 0.6 + vec3(0.16, 0.09, 0.07);
 #elif defined DIM_END
-	direct = vec3(0.55, 0.45, 0.75) * 0.9;
-	ambient = vec3(0.18, 0.14, 0.26);
+	float flash = endFlash(); // the black hole's lightning lights up the islands
+	direct = vec3(0.55, 0.45, 0.75) * 0.9 + vec3(0.7, 0.4, 1.3) * flash * 1.4;
+	ambient = vec3(0.18, 0.14, 0.26) + vec3(0.35, 0.18, 0.6) * flash * 0.6;
 #elif defined DIM_SIFT
 	#ifdef SIFT_TIDE_LIGHT
 	siftTide(direct, ambient);

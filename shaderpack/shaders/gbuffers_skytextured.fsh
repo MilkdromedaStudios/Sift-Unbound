@@ -3,4 +3,5 @@
 #define DIM_OVERWORLD
 #define HAS_SHADOWS
 #define PROGRAM_SKYTEXTURED
+/* DRAWBUFFERS:0 */
 #include "/program/unlit.fsh"

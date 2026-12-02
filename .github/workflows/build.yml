@@ -52,7 +52,7 @@ jobs:
       - name: Upload shader pack
         uses: actions/upload-artifact@v7
         with:
-          name: sift-unbound-shaders
+          name: sifters-originals
           path: build/shaderpack/*.zip
           if-no-files-found: error
       - name: Upload crash reports

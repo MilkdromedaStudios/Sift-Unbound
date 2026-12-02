@@ -3,4 +3,5 @@
 #define DIM_SIFT
 #define HAS_SHADOWS
 #define PROGRAM_WEATHER
+/* DRAWBUFFERS:0 */
 #include "/program/unlit.fsh"

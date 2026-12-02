@@ -3,4 +3,5 @@
 #define DIM_SIFT
 #define HAS_SHADOWS
 #define PROGRAM_WATER
+/* DRAWBUFFERS:02 */
 #include "/program/lit.fsh"
