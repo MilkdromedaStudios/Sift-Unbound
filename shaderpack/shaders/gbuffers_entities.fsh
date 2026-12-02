@@ -3,4 +3,5 @@
 #define DIM_OVERWORLD
 #define HAS_SHADOWS
 #define PROGRAM_ENTITIES
+/* DRAWBUFFERS:0 */
 #include "/program/lit.fsh"

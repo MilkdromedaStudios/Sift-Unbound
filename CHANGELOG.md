@@ -4,6 +4,21 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Added
+- **Sifter's Originals: the shader pack, overhauled.**
+  - **Living water**: water and ichor roll in real waves, with ripples on top. They reflect the land, mobs and sky
+    around them, and refract what lies beneath. Shallows are clear and deep water fades to blue (ichor to
+    violet-teal). Sunlight ripples across the bottom as caustics.
+  - **A purple black hole over the End**: a swirling, tilted accretion disc, a burning photon ring, and stars and nebula
+    bent around it. **Violet lightning** forks out of it every few seconds and flashes the End islands purple.
+  - **Sift veil**: faint teal-and-pink aurora in the Sift's sky, brightest at the Endure Tide.
+  - **God rays** from the sun and moon, sharper glints, and a gentle sway underwater.
+  - New **Water** and **Skies** option screens (wave height, reflection quality, black hole size, time between
+    strikes, and more), with every profile from Potato to Ultra updated.
+
+### Changed
+- The shader pack is now called **Sifter's Originals** (`Sifters-Originals-<version>.zip` on each release).
+
 ## [0.4.3] - 2026-11-14
 
 ### Changed

@@ -3,4 +3,5 @@
 #define DIM_SIFT
 #define HAS_SHADOWS
 #define PROGRAM_ENTITIES
+/* DRAWBUFFERS:0 */
 #include "/program/lit.fsh"

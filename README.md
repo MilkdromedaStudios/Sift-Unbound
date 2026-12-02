@@ -23,8 +23,9 @@ Mojang revealed the Sift for *Minecraft Dungeons II* and announced it for Minecr
 * 🏆 26 advancements that explain each mechanic as you meet it; all-original textures, models, sounds and music.
 * 🖼 A Sift **title screen**: a 360° panorama of the Lullaby Hills (shot in game with shaders) and Sift splash texts.
 
-* ✨ **Sift Unbound Shaders** – an original Iris shader pack made for the Sift (tide-coloured light, shadows, blocky
-  clouds, Potato to Ultra profiles), attached to every release on the
+* ✨ **Sifter's Originals** – an original Iris shader pack made for the Sift: waving water with real reflections, a
+  purple black hole with lightning over the End, tide-coloured light, shadows, god rays and blocky clouds, Potato to
+  Ultra profiles. Attached to every release on the
   [Releases](https://github.com/MilkdromedaStudios/Sift-Unbound/releases) page.
 
 ![The Sift title screen](wiki/screenshots/title_screen.jpg)

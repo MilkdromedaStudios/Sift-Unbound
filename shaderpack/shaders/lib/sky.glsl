@@ -1,5 +1,5 @@
 // Sky gradient and atmospheric haze. Expects: skyColor, fogColor, sunPosition, upPosition, fogStart, fogEnd,
-// isEyeInWater, rainStrength.
+// isEyeInWater, rainStrength, gbufferModelViewInverse, and endsky.glsl.
 
 vec3 skyGradient(vec3 dir) {
 	float up = dot(dir, normalize(upPosition));
@@ -9,6 +9,26 @@ vec3 skyGradient(vec3 dir) {
 	float sunGlow = max(dot(dir, normalize(sunPosition)), 0.0);
 	sky += vec3(1.0, 0.75, 0.45) * (pow(sunGlow, 8.0) * 0.35 + pow(sunGlow, 64.0) * 0.8) * (1.0 - rainStrength);
 	return sky * 1.25;
+}
+
+// The whole sky in view-space direction dir (what water reflects when nothing on screen is in the way).
+vec3 skyFor(vec3 dir) {
+#if defined DIM_END
+	return endSky(normalize(mat3(gbufferModelViewInverse) * dir));
+#elif defined DIM_NETHER
+	return toLinear(fogColor) * 1.1;
+#else
+	return skyGradient(dir);
+#endif
+}
+
+// What distant land fades into.
+vec3 fogSky(vec3 dir) {
+#if defined DIM_END
+	return endBackdrop(normalize(mat3(gbufferModelViewInverse) * dir)) * 1.6 + toLinear(fogColor) * 0.3;
+#else
+	return skyGradient(dir) * 0.9;
+#endif
 }
 
 vec3 applyFog(vec3 color, vec3 viewPos) {
@@ -21,5 +41,5 @@ vec3 applyFog(vec3 color, vec3 viewPos) {
 	float haze = 1.0 - exp(-dist * 0.0022 * FOG_DENSITY * (1.0 + rainStrength * 3.0));
 	float edge = smoothstep(fogEnd * 0.75, fogEnd, dist);
 	float f = clamp(max(haze, edge), 0.0, 1.0);
-	return mix(color, skyGradient(normalize(viewPos)) * 0.9, f);
+	return mix(color, fogSky(normalize(viewPos)), f);
 }

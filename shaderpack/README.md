@@ -1,16 +1,40 @@
-# Sift Unbound Shaders
+# Sifter's Originals
 
-An original Iris shader pack made for **The Sift Unbound**, and at home in every other dimension too.
+**An original Iris shader pack made for [The Sift Unbound](https://github.com/MilkdromedaStudios/Sift-Unbound), and a full
+makeover for every other dimension too.** Living water, a black hole over the End, tide-coloured light in the Sift, and
+colours that pop, all while keeping Minecraft looking like Minecraft.
 
-* **Shadows** from the sun and moon, and in the Sift from the tide light, with soft edges.
-* **Sift tide light**: teal at the Flow Tide, deep blue at the Endure Tide, salmon-gold at the Thrive Tide.
-* **Blocky clouds**: the game's fancy 3D clouds, lit from above with shaded sides and dark undersides.
-* **Details that pop**: filmic tonemapping, sharpening, vibrance and contrast, a gentle vignette.
-* Waving grass, flowers and leaves (Sift plants included), torchlight warmth, sun glints on water and ichor.
-* **Overworld, Nether, End and the Sift** each have their own lighting; dimensions from other mods use the Overworld's.
-* Quality profiles: **Potato**, Low, Medium, High, Ultra, plus every option on its own.
+### 🌊 Water that moves
+* **Rolling waves**: water and ichor surfaces actually rise and fall, with fine ripples on top. Rain whips them up.
+* **Real reflections**: lakes and ichor pools mirror the hills, trees, mobs and sky around them, strongest at low angles.
+* **Refraction**: what lies under the surface wobbles with the waves.
+* **Depth**: clear shallows fade to deep blue (ichor to violet-teal) the deeper the water really is.
+* **Caustics**: bands of sunlight ripple across the bottom of shallow water.
+* Sharp sun and moon glints; a gentle sway when you swim.
 
-Needs **Iris** (with Sodium). Put the zip in `.minecraft/shaderpacks` and pick it in Options → Video Settings → Shader Packs.
-No OptiFine support. Each release of the mod includes the pack, with the same version number.
+### 🕳️ A black hole over the End
+* A **giant purple black hole** hangs in the End's sky: a swirling, tilted accretion disc that orbits faster near the
+  centre, a burning photon ring, the disc's far side lensed up over the top, and stars and nebula bent around it.
+* **Violet lightning** cracks out of the disc every few seconds, forking across the sky and flashing the End islands purple.
 
-All code is original, written for this project. Part of [The Sift Unbound](https://github.com/MilkdromedaStudios/Sift-Unbound).
+### 🌌 The Sift
+* **Tide light**: teal-white at the Flow Tide, deep blue at the Endure Tide, salmon-gold at the Thrive Tide.
+* **Sift veil**: faint teal-and-pink aurora drifting through the sky, brightest during the Endure Tide.
+* **Oil-film ichor** that slowly swirls through every colour, and glowing soul shards, portals and lanterns with bloom.
+
+### ☀️ Everywhere
+* Soft **shadows** from the sun, the moon and the tide light, and **god rays** broken up by clouds, trees and hills.
+* **Blocky clouds** with sunlit tops, shaded sides and dark undersides.
+* **Details that pop**: filmic tonemapping, sharpening, vibrance, contrast, bloom and a light vignette.
+* Sky lighting, light through leaves, waving grass, flowers and leaves (Sift plants too), warm torchlight.
+* The **Overworld, Nether, End and Sift** each have their own lighting; other mods' dimensions use the Overworld's.
+
+### ⚙️ Options
+Profiles from **Potato** to **Ultra**, plus every effect on its own: wave height, reflection quality, black hole size,
+seconds between lightning strikes, god ray strength, Sift veil strength, shadows, bloom and more.
+
+**Needs Iris** (with Sodium) on Minecraft 26.3. Put the zip in `.minecraft/shaderpacks` and pick it in Options → Video
+Settings → Shader Packs. No OptiFine support. Each release of The Sift Unbound includes the pack, with the same version
+number.
+
+All code is original, written for this project.

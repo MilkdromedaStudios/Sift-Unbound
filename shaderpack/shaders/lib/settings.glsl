@@ -1,4 +1,4 @@
-// Sift Unbound Shaders: options. Iris reads the comments in [brackets] as the choices on the options screen.
+// Sifter's Originals: options. Iris reads the comments in [brackets] as the choices on the options screen.
 
 // ---- shadows
 #define SHADOWS // Sun, moon and tide shadows
@@ -11,9 +11,28 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 // ---- lighting
 #define SIFT_TIDE_LIGHT // In the Sift, the light follows the Flow, Endure and Thrive tides
 #define BLOCKLIGHT_WARMTH 1.0 // [0.0 0.5 1.0 1.5]
-#define WATER_SHINE // Sun glints and sky reflections on water and ichor
+#define WATER_SHINE // Sun glints on water and ichor
 #define SKY_LIGHTING // Surfaces facing the sky pick up its colour; undersides get warm bounced light
 #define EMISSIVE_GLOW 1.0 // [0.0 0.5 1.0 1.5 2.0]
+
+// ---- water
+#define WATER_WAVES // Rolling waves on water and ichor
+#define WAVE_HEIGHT 1.0 // [0.25 0.5 0.75 1.0 1.5 2.0]
+#define WATER_REFLECTIONS // Water and ichor mirror the world and the sky around them
+#define REFLECTION_STEPS 24 // [12 16 24 32 48]
+#define WATER_REFRACTION // What lies under the surface wobbles with the waves
+#define WATER_FOG // Shallows are clear, deep water fades to blue (ichor to violet-teal)
+#define WATER_CAUSTICS // Rippling light on the bottom of shallow water
+#define UNDERWATER_WOBBLE // The view sways gently while you swim
+
+// ---- skies
+#define END_BLACK_HOLE // A giant purple black hole in the End's sky
+#define BLACK_HOLE_SIZE 0.11 // [0.06 0.08 0.11 0.14 0.18]
+#define END_LIGHTNING // Violet lightning cracks out of the black hole and lights up the End
+#define LIGHTNING_INTERVAL 5.0 // [2.0 3.0 5.0 8.0 12.0]
+#define SIFT_VEIL 0.6 // [0.0 0.3 0.6 1.0]
+#define GODRAYS // Shafts of light from the sun and moon
+#define GODRAY_STRENGTH 1.0 // [0.5 1.0 1.5 2.0]
 
 // ---- world
 #define WAVING_PLANTS // Grass, flowers and leaves sway in the wind

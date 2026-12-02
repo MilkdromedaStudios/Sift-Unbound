@@ -23,6 +23,8 @@ varying vec4 shadowPos;
 varying float blockId;
 varying vec3 worldPos;
 
+#include "/lib/water.glsl"
+
 void main() {
 	texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
 	lmcoord = (gl_TextureMatrix[1] * gl_MultiTexCoord1).xy;
@@ -45,6 +47,22 @@ void main() {
 		vec2 wave = vec2(sin(t * 1.7 + world.x * 0.6 + world.z * 0.3), cos(t * 1.3 + world.z * 0.5 + world.x * 0.2));
 		playerPos.xz += wave * 0.07 * amount * lmcoord.y;
 		vpos = gbufferModelView * vec4(playerPos, 1.0);
+	}
+#endif
+#endif
+
+#ifdef WATER_WAVES
+#ifdef PROGRAM_WATER
+	// water (10030) and ichor (10020) surfaces rise and fall; only vertices at a surface move (not block bottoms),
+	// and always the same amount at the same spot, so neighbouring blocks stay joined
+	if (blockId == 10030.0 || blockId == 10020.0) {
+		vec3 world = playerPos + cameraPosition;
+		if (fract(world.y) > 0.02) {
+			float slow = blockId == 10020.0 ? 0.6 : 1.0;
+			float t = frameTimeCounter * slow * (1.0 + rainStrength * 0.6);
+			playerPos.y += (waveHeight(world.xz * slow, t) - 1.0) * 0.07 * WAVE_HEIGHT * (1.0 + rainStrength * 0.5);
+			vpos = gbufferModelView * vec4(playerPos, 1.0);
+		}
 	}
 #endif
 #endif
