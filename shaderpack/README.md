@@ -35,6 +35,6 @@ seconds between lightning strikes, god ray strength, Sift veil strength, shadows
 
 **Needs Iris** (with Sodium) on Minecraft 26.3. Put the zip in `.minecraft/shaderpacks` and pick it in Options → Video
 Settings → Shader Packs. No OptiFine support. Each release of The Sift Unbound includes the pack, with the same version
-number.
+number; it is also on Modrinth as [Sifter's Originals](https://modrinth.com/shader/sifteroriginals).
 
 All code is original, written for this project.

@@ -3,6 +3,8 @@
 # The tag must match mod_version in gradle.properties; release notes come from CHANGELOG.md.
 # Modrinth: the project is w1FbpX4X (override with a MODRINTH_PROJECT repository variable); set the secret
 # MODRINTH_API_KEY in Settings -> Secrets and variables -> Actions. Without the key the Modrinth step is skipped.
+# The shader pack goes to its own Modrinth project, Sifter's Originals (WrFmeDYx; override with a MODRINTH_SHADER_PROJECT
+# variable), with the same MODRINTH_API_KEY; its summary, description and links are updated from shaderpack/README.md.
 # CurseForge: the project is 1798861 (override with a CURSEFORGE_PROJECT variable); set the secret CURSEFORGE_API_KEY.
 # Without it the CurseForge step is skipped.
 name: release
@@ -91,6 +93,13 @@ jobs:
         run: |
           jar=$(ls build/libs/*.jar | grep -v -- '-sources\.jar$')
           python3 tools/publish_modrinth.py --version "$VERSION" --jar "$jar" --changelog release-notes.md
+      - name: Publish the shader pack to Modrinth
+        env:
+          MODRINTH_API_KEY: ${{ secrets.MODRINTH_API_KEY }}
+          MODRINTH_PROJECT: ${{ vars.MODRINTH_SHADER_PROJECT || 'WrFmeDYx' }}  # Sifter's Originals on Modrinth
+        run: |
+          zip=$(ls build/shaderpack/*.zip)
+          python3 tools/publish_modrinth.py --shader --version "$VERSION" --jar "$zip" --changelog release-notes.md
       - name: Publish to CurseForge
         env:
           CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
