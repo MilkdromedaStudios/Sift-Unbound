@@ -1,4 +1,4 @@
-// Water and ichor waves: one height field, used to move the surface (vertex) and to light it (normals).
+// Water and ichor ripples: a gentle height field used only to light the surface (normals); the blocks never move.
 // 10030 = water, 10020 = ichor.
 
 // Height of the waves at a world position, roughly 0..1: three long swells crossing each other plus two layers of chop.
@@ -7,7 +7,7 @@ float waveHeight(vec2 p, float t) {
 	h += sin(dot(p, vec2(-0.50, 0.86)) * 1.55 + t * 1.55) * 0.20;
 	h += sin(dot(p, vec2(0.95, -0.31)) * 2.90 + t * 2.30) * 0.10;
 	h += (siftNoise2(p * 1.10 + vec2(t * 0.35, t * 0.20)) - 0.5) * 0.34;
-	h += (siftNoise2(p * 3.30 - vec2(t * 0.55, -t * 0.40)) - 0.5) * 0.12;
+	h += (siftNoise2(p * 3.30 - vec2(t * 0.55, -t * 0.40)) - 0.5) * 0.06;
 	return h * 0.55 + 0.5;
 }
 

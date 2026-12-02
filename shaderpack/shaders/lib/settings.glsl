@@ -16,7 +16,7 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 #define EMISSIVE_GLOW 1.0 // [0.0 0.5 1.0 1.5 2.0]
 
 // ---- water
-#define WATER_WAVES // Rolling waves on water and ichor
+#define WATER_WAVES // Gentle ripples on water and ichor (the surface stays flat, so blocks never overlap)
 #define WAVE_HEIGHT 1.0 // [0.25 0.5 0.75 1.0 1.5 2.0]
 #define WATER_REFLECTIONS // Water and ichor mirror the world and the sky around them
 #define REFLECTION_STEPS 24 // [12 16 24 32 48]

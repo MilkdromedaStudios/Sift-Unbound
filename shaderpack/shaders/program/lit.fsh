@@ -81,9 +81,8 @@ void main() {
 	bool isWater = blockId == 10030.0;
 	bool isLiquid = isWater || blockId == 10020.0;
 	#ifdef WATER_FOG
-	if (isWater && isEyeInWater == 0) { // clearer water: the depth tint is added later, by how deep it really is
-		albedo.rgb = mix(albedo.rgb, albedo.rgb * vec3(0.55, 0.85, 1.0), 0.5);
-		albedo.a *= 0.45;
+	if (isWater && isEyeInWater == 0) { // a little clearer than vanilla: the depth tint is added later, by real depth
+		albedo.a *= 0.8;
 	}
 	#endif
 #endif
@@ -95,10 +94,12 @@ void main() {
 
 	vec3 n = normalize(normal);
 #if defined PROGRAM_WATER && defined WATER_WAVES
-	if (isLiquid && (mat3(gbufferModelViewInverse) * n).y > 0.5) { // the tops of water and ichor ripple
+	if (isLiquid && (mat3(gbufferModelViewInverse) * n).y > 0.5) { // the tops of water and ichor ripple (lighting only:
+		// the surface itself stays flat, so blocks never pull apart or overlap)
 		float slow = blockId == 10020.0 ? 0.6 : 1.0;
 		float t = frameTimeCounter * slow * (1.0 + rainStrength * 0.6);
-		vec3 wn = waveNormal(worldPos.xz * slow, t, 0.16 * WAVE_HEIGHT * (1.0 + rainStrength));
+		float calm = 1.0 / (1.0 + length(viewPos) * 0.03); // far water calms down instead of shimmering
+		vec3 wn = waveNormal(worldPos.xz * slow, t, 0.07 * WAVE_HEIGHT * calm * (1.0 + rainStrength));
 		n = normalize(mat3(gbufferModelView) * wn);
 	}
 #endif
