@@ -4,6 +4,11 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Changed
+- **Sifter's Originals is on Modrinth** as its own shader project
+  ([modrinth.com/shader/sifteroriginals](https://modrinth.com/shader/sifteroriginals)). Every release now uploads the
+  pack there too, and keeps the project's description in step with the pack's README.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added
