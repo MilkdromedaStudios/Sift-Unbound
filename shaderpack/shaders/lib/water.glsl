@@ -6,8 +6,8 @@ float waveHeight(vec2 p, float t) {
 	float h = sin(dot(p, vec2(0.80, 0.60)) * 0.85 + t * 1.10) * 0.32;
 	h += sin(dot(p, vec2(-0.50, 0.86)) * 1.55 + t * 1.55) * 0.20;
 	h += sin(dot(p, vec2(0.95, -0.31)) * 2.90 + t * 2.30) * 0.10;
-	h += (vnoise2(p * 1.10 + vec2(t * 0.35, t * 0.20)) - 0.5) * 0.34;
-	h += (vnoise2(p * 3.30 - vec2(t * 0.55, -t * 0.40)) - 0.5) * 0.12;
+	h += (siftNoise2(p * 1.10 + vec2(t * 0.35, t * 0.20)) - 0.5) * 0.34;
+	h += (siftNoise2(p * 3.30 - vec2(t * 0.55, -t * 0.40)) - 0.5) * 0.12;
 	return h * 0.55 + 0.5;
 }
 

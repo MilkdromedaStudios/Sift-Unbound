@@ -166,6 +166,6 @@ void main() {
 #ifdef PROGRAM_WATER
 	// for the composite pass: which liquid this is (1 = water, 0.5 = ichor, 0 = glass and the like), its surface
 	// normal and how much sky it sees
-	gl_FragData[1] = vec4(encodeNormal(n), skyL, isWater ? 1.0 : blockId == 10020.0 ? 0.5 : 0.0);
+	gl_FragData[1] = vec4(siftEncodeNormal(n), skyL, isWater ? 1.0 : blockId == 10020.0 ? 0.5 : 0.0);
 #endif
 }

@@ -4,6 +4,11 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Fixed
+- **Sifter's Originals failed to load with Sodium** (`function "signNotZero" is already defined` in
+  `sodium_terrain_solid`): Iris adds its own helper of that name to Sodium's terrain shaders. The pack's own helpers now
+  all carry a `sift` prefix so they can't clash.
+
 ## [0.5.1] - 2026-12-02
 
 ### Changed
