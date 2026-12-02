@@ -115,7 +115,7 @@ void main() {
 	vec4 liquid = texture2D(colortex2, uv);
 	if (liquid.a > 0.25 && isEyeInWater == 0) {
 		bool ichor = liquid.a < 0.75;
-		vec3 n = decodeNormal(liquid.rg);
+		vec3 n = siftDecodeNormal(liquid.rg);
 		float skyL = liquid.b;
 		float depth1 = texture2D(depthtex1, uv).r;
 
@@ -135,8 +135,8 @@ void main() {
 		if (depth1 < 1.0 && !ichor) {
 			vec3 bw = (gbufferModelViewInverse * vec4(bottom, 1.0)).xyz + cameraPosition;
 			vec2 cp = bw.xz * 0.9;
-			float c1 = vnoise2(cp + vec2(t * 0.6, t * 0.3));
-			float c2 = vnoise2(cp * 1.7 - vec2(t * 0.4, -t * 0.5));
+			float c1 = siftNoise2(cp + vec2(t * 0.6, t * 0.3));
+			float c2 = siftNoise2(cp * 1.7 - vec2(t * 0.4, -t * 0.5));
 			float caustic = pow(1.0 - abs(c1 - c2), 8.0);
 			color += color * direct * caustic * 0.35 * smoothstep(0.3, 0.8, skyL) * exp(-thick * 0.25);
 		}
