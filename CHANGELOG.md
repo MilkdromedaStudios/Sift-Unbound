@@ -4,6 +4,8 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-02
+
 ### Added
 - **Sifter's Originals: the shader pack, overhauled.**
   - **Living water**: water and ichor roll in real waves, with ripples on top. They reflect the land, mobs and sky
