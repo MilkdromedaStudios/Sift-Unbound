@@ -5,8 +5,8 @@ makeover for every other dimension too.** Living water, a black hole over the En
 colours that pop, all while keeping Minecraft looking like Minecraft.
 
 ### 🌊 Water that moves
-* **Rolling waves**: water and ichor surfaces actually rise and fall, with fine ripples on top. Rain whips them up.
-* **Real reflections**: lakes and ichor pools mirror the hills, trees, mobs and sky around them, strongest at low angles.
+* **Ripples**: water and ichor shimmer with gentle ripples that catch the light, while keeping vanilla's look. Rain whips them up.
+* **Real reflections**: lakes and ichor pools mirror the hills, trees, mobs and sky above them, faint looking down and strong at low angles.
 * **Refraction**: what lies under the surface wobbles with the waves.
 * **Depth**: clear shallows fade to deep blue (ichor to violet-teal) the deeper the water really is.
 * **Caustics**: bands of sunlight ripple across the bottom of shallow water.

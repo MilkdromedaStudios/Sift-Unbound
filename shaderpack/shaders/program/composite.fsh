@@ -49,36 +49,38 @@ vec3 screenFromView(vec3 v) {
 }
 
 #ifdef WATER_REFLECTIONS
-// Marches the reflected ray across the screen until it passes behind something. rgb = what it hit, a = confidence.
-vec4 traceReflection(vec3 origin, vec3 dir, float jitter) {
-	float stepLen = 0.35 + length(origin) * 0.025;
-	vec3 p = origin + dir * stepLen * (0.5 + jitter);
+// Marches the reflected ray across the screen until it passes behind something that is not water itself (so it never
+// "hits" the sea floor seen through the water, or its own surface). rgb = what it hit, a = confidence.
+vec4 traceReflection(vec3 origin, vec3 dir) {
+	float stepLen = 0.3 + length(origin) * 0.02;
+	vec3 p = origin + dir * stepLen;
 	vec3 lastP = origin;
 	for (int i = 0; i < REFLECTION_STEPS; i++) {
 		vec3 s = screenFromView(p);
 		if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0 || p.z > -0.05) {
 			break;
 		}
-		float sceneDepth = texture2D(depthtex1, s.xy).r;
-		if (s.z > sceneDepth && sceneDepth < 1.0) {
-			// passed behind the scene: refine between the last two steps, then check it is a real hit
+		float sceneDepth = texture2D(depthtex0, s.xy).r;
+		if (s.z > sceneDepth && sceneDepth < 1.0 && texture2D(colortex2, s.xy).a < 0.25) {
+			// passed behind solid scenery: refine between the last two steps, then check it is a real hit
 			vec3 a = lastP;
 			vec3 b = p;
-			for (int j = 0; j < 4; j++) {
+			for (int j = 0; j < 5; j++) {
 				vec3 m = (a + b) * 0.5;
 				vec3 ms = screenFromView(m);
-				if (ms.z > texture2D(depthtex1, ms.xy).r) b = m; else a = m;
+				if (ms.z > texture2D(depthtex0, ms.xy).r) b = m; else a = m;
 			}
 			vec3 hs = screenFromView(b);
-			float sceneZ = viewFromScreen(hs.xy, texture2D(depthtex1, hs.xy).r).z;
-			if (abs(b.z - sceneZ) < stepLen * 2.5 + 0.4) {
-				vec2 edge = smoothstep(vec2(0.0), vec2(0.08), hs.xy) * (1.0 - smoothstep(vec2(0.92), vec2(1.0), hs.xy));
-				return vec4(texture2D(colortex0, hs.xy).rgb, edge.x * edge.y);
+			float sceneZ = viewFromScreen(hs.xy, texture2D(depthtex0, hs.xy).r).z;
+			if (abs(b.z - sceneZ) < stepLen * 2.0 + 0.3) {
+				vec2 edge = smoothstep(vec2(0.0), vec2(0.1), hs.xy) * (1.0 - smoothstep(vec2(0.9), vec2(1.0), hs.xy));
+				float travel = 1.0 - smoothstep(0.6, 1.0, float(i) / float(REFLECTION_STEPS));
+				return vec4(texture2D(colortex0, hs.xy).rgb, edge.x * edge.y * travel);
 			}
 			break;
 		}
 		lastP = p;
-		stepLen *= 1.22;
+		stepLen *= 1.18;
 		p += dir * stepLen;
 	}
 	return vec4(0.0);
@@ -121,7 +123,7 @@ void main() {
 
 #ifdef WATER_REFRACTION
 		// look through the surface a little off true, along the waves (but never at things in front of the water)
-		vec2 ruv = uv + n.xy * 0.035 / max(length(viewPos) * 0.15, 1.0);
+		vec2 ruv = uv + n.xy * 0.012 / max(length(viewPos) * 0.15, 1.0);
 		if (texture2D(colortex2, ruv).a > 0.25 && texture2D(depthtex1, ruv).r > depth0) {
 			color = texture2D(colortex0, ruv).rgb;
 			depth1 = texture2D(depthtex1, ruv).r;
@@ -137,15 +139,16 @@ void main() {
 			vec2 cp = bw.xz * 0.9;
 			float c1 = siftNoise2(cp + vec2(t * 0.6, t * 0.3));
 			float c2 = siftNoise2(cp * 1.7 - vec2(t * 0.4, -t * 0.5));
-			float caustic = pow(1.0 - abs(c1 - c2), 8.0);
-			color += color * direct * caustic * 0.35 * smoothstep(0.3, 0.8, skyL) * exp(-thick * 0.25);
+			float caustic = pow(1.0 - abs(c1 - c2), 6.0);
+			float near = 1.0 - smoothstep(16.0, 40.0, length(bottom)); // only close by, where it reads as light
+			color += color * direct * caustic * 0.15 * smoothstep(0.3, 0.8, skyL) * exp(-thick * 0.3) * near;
 		}
 #endif
 #ifdef WATER_FOG
 		// clear in the shallows, fading to deep colour with depth
-		vec3 absorb = ichor ? vec3(0.30, 0.16, 0.10) : vec3(0.38, 0.11, 0.07);
-		vec3 deep = (ichor ? vec3(0.03, 0.10, 0.12) : vec3(0.012, 0.05, 0.08)) * (ambient * 2.0 + direct * 0.25 * skyL);
-		vec3 keep = exp(-absorb * thick);
+		vec3 absorb = (ichor ? vec3(0.20, 0.11, 0.07) : vec3(0.22, 0.07, 0.045)) * 0.6;
+		vec3 deep = (ichor ? vec3(0.05, 0.14, 0.17) : vec3(0.03, 0.10, 0.17)) * (ambient * 2.0 + direct * 0.3 * skyL + 0.04);
+		vec3 keep = exp(-absorb * min(thick, 48.0));
 		color = color * keep + deep * (1.0 - keep);
 #endif
 #ifdef WATER_REFLECTIONS
@@ -153,9 +156,9 @@ void main() {
 		float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(-viewDir, n), 0.0), 5.0);
 		fresnel = ichor ? fresnel * 0.8 : fresnel;
 		vec3 sky = skyFor(r) * smoothstep(0.15, 0.7, skyL);
-		vec4 hit = traceReflection(viewPos, r, bayer4(gl_FragCoord.xy));
+		vec4 hit = r.z < 0.0 ? traceReflection(viewPos, r) : vec4(0.0); // rays bouncing back at the camera find nothing
 		vec3 refl = mix(sky, hit.rgb, hit.a);
-		color = mix(color, refl, clamp(fresnel, 0.0, 1.0));
+		color = mix(color, refl, clamp(fresnel * 0.85, 0.0, 1.0));
 #endif
 	}
 
@@ -166,7 +169,7 @@ void main() {
 	if (lp.z < 0.0 && isEyeInWater == 0) {
 		vec3 ls = screenFromView(lp * 100.0);
 		vec2 delta = (ls.xy - uv) / 16.0;
-		vec2 s = uv + delta * bayer4(gl_FragCoord.xy);
+		vec2 s = uv + delta * 0.5;
 		float rays = 0.0;
 		for (int i = 0; i < 16; i++) {
 			vec2 c = clamp(s, 0.0, 1.0);

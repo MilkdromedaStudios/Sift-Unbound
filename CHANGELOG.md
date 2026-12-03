@@ -4,6 +4,16 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Fixed
+- **Sifter's Originals water looks like water again**, closer to vanilla but more real:
+  - Reflections no longer pick up the sea floor seen through the water. That is what made the broken, overlapping
+    shards.
+  - Reflections and god rays no longer speckle the screen with dots.
+  - The surface no longer moves up and down, so water blocks can't overlap or pull apart. The ripples are gentler,
+    light-only, and calm down in the distance.
+  - The vanilla water texture shows through again. Refraction and caustics are subtler, and deep water fades to a
+    soft blue instead of near-black.
+
 ## [0.5.2] - 2026-12-02
 
 ### Fixed
