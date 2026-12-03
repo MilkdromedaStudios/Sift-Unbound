@@ -31,6 +31,8 @@ uniform float viewWidth;
 uniform float viewHeight;
 uniform int worldTime;
 uniform int isEyeInWater;
+uniform ivec2 eyeBrightnessSmooth;
+uniform float far;
 
 varying vec2 texcoord;
 
@@ -46,6 +48,15 @@ vec3 viewFromScreen(vec2 uv, float depth) {
 vec3 screenFromView(vec3 v) {
 	vec4 p = gbufferProjection * vec4(v, 1.0);
 	return (p.xyz / p.w) * 0.5 + 0.5;
+}
+
+// Rippling caustic light at world point p: the pattern lies on the surface above and is carried down along the light
+// direction (L, world space, pointing at the sun), so it stays put as you move and slants with the sun.
+float caustic(vec3 p, vec3 L, float scale, float t) {
+	vec2 q = (p.xz - L.xz * (p.y / max(L.y, 0.25))) * scale;
+	float c1 = siftNoise2(q + vec2(t * 0.6, t * 0.3));
+	float c2 = siftNoise2(q * 1.7 - vec2(t * 0.4, -t * 0.5));
+	return pow(1.0 - abs(c1 - c2), 6.0);
 }
 
 #ifdef WATER_REFLECTIONS
@@ -97,6 +108,13 @@ void main() {
 	}
 #endif
 	vec3 color = texture2D(colortex0, uv).rgb;
+#ifdef UNDERWATER_REALISM
+	if (isEyeInWater == 1) { // a faint colour fringe towards the edges, as through a diving mask
+		vec2 fringe = (uv - 0.5) * 0.0035;
+		color.r = texture2D(colortex0, uv + fringe).r;
+		color.b = texture2D(colortex0, uv - fringe).b;
+	}
+#endif
 	float depth0 = texture2D(depthtex0, uv).r;
 	vec3 viewPos = viewFromScreen(uv, depth0);
 	vec3 viewDir = normalize(viewPos);
@@ -136,12 +154,9 @@ void main() {
 		// light rippling on the bottom of shallow water
 		if (depth1 < 1.0 && !ichor) {
 			vec3 bw = (gbufferModelViewInverse * vec4(bottom, 1.0)).xyz + cameraPosition;
-			vec2 cp = bw.xz * 0.9;
-			float c1 = siftNoise2(cp + vec2(t * 0.6, t * 0.3));
-			float c2 = siftNoise2(cp * 1.7 - vec2(t * 0.4, -t * 0.5));
-			float caustic = pow(1.0 - abs(c1 - c2), 6.0);
+			float ripple = caustic(bw, vec3(0.0, 1.0, 0.0), 0.9, t);
 			float near = 1.0 - smoothstep(16.0, 40.0, length(bottom)); // only close by, where it reads as light
-			color += color * direct * caustic * 0.15 * smoothstep(0.3, 0.8, skyL) * exp(-thick * 0.3) * near;
+			color += color * direct * ripple * 0.15 * smoothstep(0.3, 0.8, skyL) * exp(-thick * 0.3) * near;
 		}
 #endif
 #ifdef WATER_FOG
@@ -161,6 +176,105 @@ void main() {
 		color = mix(color, refl, clamp(fresnel * 0.85, 0.0, 1.0));
 #endif
 	}
+
+#ifdef UNDERWATER_REALISM
+	// ---- under water (or, in the Sift, under ichor)
+	if (isEyeInWater == 1) {
+	#ifdef DIM_SIFT
+		bool inIchor = true;
+	#else
+		bool inIchor = false;
+	#endif
+		vec3 worldDir = normalize(mat3(gbufferModelViewInverse) * viewDir);
+		vec3 L = normalize(mat3(gbufferModelViewInverse) * shadowLightPosition);
+		float eyeSky = float(eyeBrightnessSmooth.y) / 240.0;
+		float dist = depth0 >= 1.0 ? far : length(viewPos);
+		// how fast each colour fades with distance: red first, then green; ichor is thick and murky
+		vec3 absorb = (inIchor ? vec3(0.22, 0.13, 0.11) : vec3(0.10, 0.038, 0.026)) / UNDERWATER_CLARITY + 0.01;
+		vec3 tint = inIchor ? vec3(0.10, 0.30, 0.36) : vec3(0.04, 0.20, 0.34);
+		vec3 lightHere = ambient * 1.6 + direct * 0.2 * eyeSky + 0.015;
+		vec3 inscatter = tint * lightHere * (0.25 + 0.75 * eyeSky);
+		float t2 = frameTimeCounter;
+
+		// the surface seen from below: a window onto the sky straight up, a mirror of the depths beyond the critical angle
+		vec4 surf = texture2D(colortex2, uv);
+		if (surf.a > 0.25) {
+			vec3 n = siftDecodeNormal(surf.rg);
+			if (dot(n, viewDir) > 0.0) n = -n;
+			float cosI = clamp(dot(-viewDir, n), 0.0, 1.0);
+			float sinT = sqrt(1.0 - cosI * cosI) * 1.333;
+			float mirror = max(smoothstep(0.9, 1.0, sinT), 0.02 + 0.98 * pow(1.0 - cosI, 5.0) * 0.3);
+	#ifdef WATER_REFRACTION
+			vec2 ruv = uv + n.xy * 0.03;
+			if (texture2D(colortex2, ruv).a > 0.25) color = texture2D(colortex0, ruv).rgb;
+	#endif
+			color *= 1.25; // the bright world above, seen through the window
+			vec3 depths = inscatter * 0.8;
+	#ifdef WATER_REFLECTIONS
+			vec3 r = reflect(viewDir, n);
+			vec4 hit = r.z < 0.0 ? traceReflection(viewPos, r) : vec4(0.0);
+			depths = mix(depths, hit.rgb, hit.a);
+	#endif
+			color = mix(color, depths, mirror);
+		}
+
+	#ifdef WATER_CAUSTICS
+		// sunlight rippling over everything down here
+		if (depth0 < 1.0 && surf.a < 0.25) {
+			vec3 wp = (gbufferModelViewInverse * vec4(viewPos, 1.0)).xyz + cameraPosition;
+			float c = caustic(wp, L, inIchor ? 0.6 : 0.9, t2 * (inIchor ? 0.5 : 1.0));
+			color += color * direct * c * (inIchor ? 0.18 : 0.45) * eyeSky * (1.0 - smoothstep(10.0, 32.0, dist));
+		}
+	#endif
+
+		// light fades with distance, colour by colour, into the glow of the water itself
+		vec3 keep = exp(-absorb * dist);
+		color = color * keep + inscatter * (1.0 - keep);
+
+	#ifdef UNDERWATER_SHAFTS
+		// light shafts: march along the view ray through the water, adding light wherever a beam passes
+		if (L.y > 0.08 && eyeSky > 0.05) {
+			float maxD = min(dist, inIchor ? 14.0 : 30.0);
+			float stepL = maxD / 12.0;
+			vec3 beams = vec3(0.0);
+			for (int i = 0; i < 12; i++) {
+				float d = (float(i) + 0.5) * stepL;
+				vec3 p = cameraPosition + worldDir * d;
+				float beam = smoothstep(0.25, 0.9, caustic(p, L, 0.22, t2 * 0.35));
+				beams += beam * exp(-absorb * d) * stepL;
+			}
+			float towards = 0.35 + 0.65 * pow(max(dot(worldDir, L), 0.0), 3.0);
+			vec3 beamCol = inIchor ? vec3(0.35, 0.9, 0.85) : vec3(0.75, 0.95, 1.0);
+			color += beamCol * direct * beams * towards * 0.035 * eyeSky * (1.0 - rainStrength * 0.6);
+		}
+	#endif
+
+	#ifdef UNDERWATER_PARTICLES
+		// drifting specks (in ichor: little glowing souls), a few layers deep
+		for (int k = 0; k < 4; k++) {
+			float d = 1.2 + float(k) * 2.1;
+			if (d > dist) break;
+			vec3 drift = vec3(t2 * 0.05, t2 * (inIchor ? 0.12 : 0.02), t2 * 0.04);
+			float sz = 0.8;
+			vec3 cell = floor((cameraPosition + worldDir * d + drift) / sz);
+			float h = siftHash13(cell + float(k) * 17.0);
+			if (h > 0.82) {
+				vec3 jitter = vec3(siftHash13(cell + 1.3), siftHash13(cell + 2.7), siftHash13(cell + 4.1)) * 0.6 + 0.2;
+				vec3 rel = (cell + jitter) * sz - drift - cameraPosition;
+				float along = dot(rel, worldDir);
+				float off = length(rel - worldDir * along) / max(along, 0.2);
+				float mote = smoothstep(0.006, 0.0015, off) * smoothstep(0.3, 0.8, along);
+				vec3 moteCol = inIchor ? mix(vec3(0.3, 1.0, 0.9), vec3(1.0, 0.5, 0.95), siftHash13(cell + 9.0)) * 0.9
+					: vec3(0.7, 0.85, 0.9) * (lightHere * 1.5 + 0.05);
+				color += moteCol * mote * exp(-absorb.g * along);
+			}
+		}
+	#endif
+		// a little darker at the edges of the view
+		vec2 v = uv - 0.5;
+		color *= 1.0 - dot(v, v) * 0.5;
+	}
+#endif
 
 #ifdef GODRAYS
 #if defined DIM_OVERWORLD || defined DIM_SIFT

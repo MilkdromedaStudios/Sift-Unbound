@@ -20,7 +20,11 @@
 	"icon": "assets/sift_unbound/icon.png",
 	"environment": "*",
 	"mixins": [
-		"sift_unbound.mixins.json"
+		"sift_unbound.mixins.json",
+		{
+			"config": "sift_unbound.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"entrypoints": {
 		"main": [

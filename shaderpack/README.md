@@ -10,7 +10,17 @@ colours that pop, all while keeping Minecraft looking like Minecraft.
 * **Refraction**: what lies under the surface wobbles with the waves.
 * **Depth**: clear shallows fade to deep blue (ichor to violet-teal) the deeper the water really is.
 * **Caustics**: bands of sunlight ripple across the bottom of shallow water.
-* Sharp sun and moon glints; a gentle sway when you swim.
+* Sharp sun and moon glints.
+
+### 🤿 Under water and under ichor
+* **Real depth**: light fades by true distance, red first and then green, into the glow of the water. Ichor is thick
+  and murky, sinking to violet-teal.
+* **The surface from below**: a bright window onto the sky straight up, rippling with the waves, that turns into a
+  mirror of the depths past the critical angle, as real water does.
+* **Ray-marched light shafts** slant down through the water and shift with the ripples above.
+* **Caustics** ripple over the sea floor, rocks and mobs.
+* **Drifting specks** in water, and little glowing souls rising through ichor.
+* A gentle sway, a faint colour fringe and darker edges, as through a diving mask.
 
 ### 🕳️ A black hole over the End
 * A **giant purple black hole** hangs in the End's sky: a swirling, tilted accretion disc that orbits faster near the
@@ -30,7 +40,7 @@ colours that pop, all while keeping Minecraft looking like Minecraft.
 * The **Overworld, Nether, End and Sift** each have their own lighting; other mods' dimensions use the Overworld's.
 
 ### ⚙️ Options
-Profiles from **Potato** to **Ultra**, plus every effect on its own: wave height, reflection quality, black hole size,
+Profiles from **Potato** to **Ultra**, plus every effect on its own: underwater clarity, wave height, reflection quality, black hole size,
 seconds between lightning strikes, god ray strength, Sift veil strength, shadows, bloom and more.
 
 **Needs Iris** (with Sodium) on Minecraft 26.3. Put the zip in `.minecraft/shaderpacks` and pick it in Options → Video

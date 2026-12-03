@@ -4,6 +4,18 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Added
+- **Sifter's Originals: realistic underwater, and under-ichor.**
+  - Light fades by real distance, colour by colour, into the glow of the water. Ichor is murky violet-teal.
+  - The surface above is a bright, rippling window onto the sky that turns into a mirror of the depths past the
+    critical angle.
+  - Ray-marched light shafts slant down through the water, and caustics ripple over the floor.
+  - Specks drift in water, and glowing souls rise through ichor. A faint diving-mask fringe completes it.
+  - New options: Realistic Underwater, Underwater Clarity, Light Shafts and Underwater Particles.
+- **Being inside ichor now counts as submerged for rendering**, as in water. You get thick fog in the biome's water
+  fog colour, and shader packs switch to their underwater look. Gameplay is unchanged: ichor is still not water to
+  anything else.
+
 ## [0.5.3] - 2026-12-03
 
 ### Fixed

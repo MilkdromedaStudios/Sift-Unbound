@@ -94,13 +94,14 @@ void main() {
 
 	vec3 n = normalize(normal);
 #if defined PROGRAM_WATER && defined WATER_WAVES
-	if (isLiquid && (mat3(gbufferModelViewInverse) * n).y > 0.5) { // the tops of water and ichor ripple (lighting only:
-		// the surface itself stays flat, so blocks never pull apart or overlap)
+	float facing = (mat3(gbufferModelViewInverse) * n).y;
+	if (isLiquid && abs(facing) > 0.5) { // the surface of water and ichor ripples, seen from above or from below (lighting
+		// only: the surface itself stays flat, so blocks never pull apart or overlap)
 		float slow = blockId == 10020.0 ? 0.6 : 1.0;
 		float t = frameTimeCounter * slow * (1.0 + rainStrength * 0.6);
 		float calm = 1.0 / (1.0 + length(viewPos) * 0.03); // far water calms down instead of shimmering
 		vec3 wn = waveNormal(worldPos.xz * slow, t, 0.07 * WAVE_HEIGHT * calm * (1.0 + rainStrength));
-		n = normalize(mat3(gbufferModelView) * wn);
+		n = normalize(mat3(gbufferModelView) * (facing > 0.0 ? wn : wn * vec3(1.0, -1.0, 1.0)));
 	}
 #endif
 	vec3 l = normalize(shadowLightPosition);
