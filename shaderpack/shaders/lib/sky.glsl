@@ -33,6 +33,11 @@ vec3 fogSky(vec3 dir) {
 
 vec3 applyFog(vec3 color, vec3 viewPos) {
 	float dist = length(viewPos);
+#ifdef UNDERWATER_REALISM
+	if (isEyeInWater == 1) { // under water or ichor the composite pass fades the view by real distance instead
+		return color;
+	}
+#endif
 	if (isEyeInWater != 0) { // under water or in lava: the game's own thick fog
 		float f = clamp((dist - fogStart) / max(fogEnd - fogStart, 1.0), 0.0, 1.0);
 		return mix(color, toLinear(fogColor), f);

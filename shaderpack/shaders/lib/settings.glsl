@@ -24,6 +24,10 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 #define WATER_FOG // Shallows are clear, deep water fades to blue (ichor to violet-teal)
 #define WATER_CAUSTICS // Rippling light on the bottom of shallow water
 #define UNDERWATER_WOBBLE // The view sways gently while you swim
+#define UNDERWATER_REALISM // Under water and ichor: light fades by real distance, colours sink to blue (or violet-teal)
+#define UNDERWATER_SHAFTS // Ray-marched shafts of sunlight slanting down through the water
+#define UNDERWATER_PARTICLES // Drifting specks in water, glowing souls in ichor
+#define UNDERWATER_CLARITY 1.0 // [0.5 0.75 1.0 1.5 2.0]
 
 // ---- skies
 #define END_BLACK_HOLE // A giant purple black hole in the End's sky
