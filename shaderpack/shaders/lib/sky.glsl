@@ -43,7 +43,10 @@ vec3 applyFog(vec3 color, vec3 viewPos) {
 		return mix(color, toLinear(fogColor), f);
 	}
 	// haze that thickens with distance and fills in completely at the edge of the render distance
-	float haze = 1.0 - exp(-dist * 0.0022 * FOG_DENSITY * (1.0 + rainStrength * 3.0));
+	// the air is thicker low down: haze pools in valleys and thins looking up towards hills and sky
+	float rise = max(dot(normalize(viewPos), normalize(upPosition)) * dist, 0.0) * 0.03;
+	float heightFalloff = rise > 0.001 ? (1.0 - exp(-rise)) / rise : 1.0;
+	float haze = 1.0 - exp(-dist * 0.0022 * FOG_DENSITY * (1.0 + rainStrength * 3.0) * heightFalloff);
 	float edge = smoothstep(fogEnd * 0.75, fogEnd, dist);
 	float f = clamp(max(haze, edge), 0.0, 1.0);
 	return mix(color, fogSky(normalize(viewPos)), f);

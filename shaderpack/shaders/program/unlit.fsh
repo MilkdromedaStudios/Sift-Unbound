@@ -34,7 +34,11 @@ void main() {
 #if defined PROGRAM_SKYBASIC
 	// a gradient sky built from the game's own sky and fog colours, with a glow around the sun
 	#if defined DIM_END
+		#ifdef END_BLACK_HOLE
+	c.rgb = vec3(0.0); // the composite pass paints the whole End sky; no need to draw it twice
+		#else
 	c.rgb = endSky(normalize(mat3(gbufferModelViewInverse) * normalize(viewPos)));
+		#endif
 	#elif defined DIM_NETHER
 	c.rgb = toLinear(c.rgb) * 1.2;
 	#else

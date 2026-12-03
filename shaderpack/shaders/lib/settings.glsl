@@ -4,6 +4,7 @@
 #define SHADOWS // Sun, moon and tide shadows
 const int shadowMapResolution = 2048; // [512 1024 2048 3072 4096]
 const float shadowDistance = 112.0; // [48.0 64.0 80.0 112.0 160.0 224.0]
+const float shadowDistanceRenderMul = 1.0; // only draw shadow casters within the shadow distance (big fps saving)
 #define SHADOW_SAMPLES 2 // [1 2 3 4]
 #define SHADOW_STRENGTH 0.9 // [0.4 0.5 0.6 0.75 0.9 1.0]
 const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
@@ -14,12 +15,13 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 #define WATER_SHINE // Sun glints on water and ichor
 #define SKY_LIGHTING // Surfaces facing the sky pick up its colour; undersides get warm bounced light
 #define EMISSIVE_GLOW 1.0 // [0.0 0.5 1.0 1.5 2.0]
+#define WET_SURFACES // In rain, open ground darkens and gathers puddles that mirror the sky
 
 // ---- water
 #define WATER_WAVES // Gentle ripples on water and ichor (the surface stays flat, so blocks never overlap)
 #define WAVE_HEIGHT 1.0 // [0.25 0.5 0.75 1.0 1.5 2.0]
 #define WATER_REFLECTIONS // Water and ichor mirror the world and the sky around them
-#define REFLECTION_STEPS 24 // [12 16 24 32 48]
+#define REFLECTION_STEPS 16 // [12 16 24 32 48]
 #define WATER_REFRACTION // What lies under the surface wobbles with the waves
 #define WATER_FOG // Shallows are clear, deep water fades to blue (ichor to violet-teal)
 #define WATER_CAUSTICS // Rippling light on the bottom of shallow water
@@ -46,8 +48,9 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 
 // ---- post
 #define EXPOSURE 1.0 // [0.7 0.85 1.0 1.15 1.3]
-#define CONTRAST 1.15 // [0.9 1.0 1.05 1.12 1.15 1.2 1.3]
-#define VIBRANCE 1.5 // [0.8 1.0 1.15 1.3 1.5 1.7 2.0]
+#define AUTO_EXPOSURE // Eyes adjust: caves and interiors brighten a little, bright days settle
+#define CONTRAST 1.1 // [0.9 1.0 1.05 1.1 1.15 1.2 1.3]
+#define VIBRANCE 1.25 // [0.8 1.0 1.15 1.25 1.3 1.5 1.7 2.0]
 #define BLOOM 0.6 // [0.0 0.2 0.4 0.6 0.8 1.0]
 #define SHARPEN 0.4 // [0.0 0.2 0.4 0.6 0.8 1.0]
 #define VIGNETTE 0.25 // [0.0 0.15 0.25 0.4]

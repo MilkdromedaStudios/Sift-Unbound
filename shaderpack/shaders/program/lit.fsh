@@ -2,7 +2,9 @@
 #include "/lib/common.glsl"
 
 uniform sampler2D gtexture;
-uniform sampler2D shadowtex0;
+uniform sampler2DShadow shadowtex0; // hardware-filtered: each lookup is already a smooth 2x2 comparison
+const bool shadowHardwareFiltering = true;
+uniform float wetness;
 uniform vec3 shadowLightPosition;
 uniform vec3 sunPosition;
 uniform vec3 upPosition;
@@ -38,21 +40,25 @@ float shadowAt(vec4 sp) {
 	if (any(lessThan(p, vec3(0.0))) || any(greaterThan(p, vec3(1.0)))) {
 		return 1.0;
 	}
+	p.z -= 0.00008;
+#if SHADOW_SAMPLES == 1
+	float lit = shadow2D(shadowtex0, p).r;
+#else
+	// a small grid of filtered lookups: 2 = 4 lookups, 3 = 9, 4 = 16 (each one already blends 4 texels)
 	float texel = 1.0 / float(shadowMapResolution);
-	float angle = bayer4(gl_FragCoord.xy) * 6.2831853;
-	mat2 rot = mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+	float mid = float(SHADOW_SAMPLES - 1) * 0.5;
 	float lit = 0.0;
-	float count = 0.0;
-	for (int x = -SHADOW_SAMPLES + 1; x < SHADOW_SAMPLES; x++) {
-		for (int y = -SHADOW_SAMPLES + 1; y < SHADOW_SAMPLES; y++) {
-			vec2 off = rot * vec2(float(x), float(y)) * texel * 0.9;
-			lit += step(p.z - 0.00008, texture2D(shadowtex0, p.xy + off).r);
-			count += 1.0;
+	for (int x = 0; x < SHADOW_SAMPLES; x++) {
+		for (int y = 0; y < SHADOW_SAMPLES; y++) {
+			vec2 off = (vec2(float(x), float(y)) - mid) * texel * 1.2;
+			lit += shadow2D(shadowtex0, vec3(p.xy + off, p.z)).r;
 		}
 	}
+	lit /= float(SHADOW_SAMPLES * SHADOW_SAMPLES);
+#endif
 	// fade out towards the edge of the shadow distance
 	float edge = smoothstep(0.8, 1.0, length(sp.xy));
-	return mix(lit / count, 1.0, edge);
+	return mix(lit, 1.0, edge);
 }
 #endif
 
@@ -113,7 +119,7 @@ void main() {
 
 	float shadow = 1.0;
 #if defined SHADOWS && defined HAS_SHADOWS
-	if (ndl > 0.0) {
+	if (ndl > 0.0 && skyL > 0.02) { // no shadow lookups where no sky light reaches (caves, indoors)
 		shadow = shadowAt(shadowPos);
 	}
 	shadow = mix(1.0, shadow, SHADOW_STRENGTH);
@@ -139,6 +145,18 @@ void main() {
 		float through = pow(max(dot(normalize(viewPos), l), 0.0), 4.0);
 		color += albedo.rgb * direct * through * shadow * 0.35 * smoothstep(0.3, 0.9, skyL);
 	}
+#if defined WET_SURFACES && defined PROGRAM_TERRAIN && !defined DIM_NETHER
+	// rain: ground open to the sky darkens with damp and gathers shallow puddles that mirror the sky
+	float wet = wetness * smoothstep(0.85, 0.95, skyL) * smoothstep(0.6, 0.9, dot(n, normalize(upPosition)));
+	if (wet > 0.01 && !foliage) {
+		float puddle = smoothstep(0.45, 0.72, siftNoise2(worldPos.xz * 0.3));
+		float w = wet * (0.35 + 0.65 * puddle);
+		color *= 1.0 - 0.3 * w;
+		vec3 wr = reflect(normalize(viewPos), n);
+		float wf = 0.02 + 0.98 * pow(1.0 - max(dot(-normalize(viewPos), n), 0.0), 5.0);
+		color = mix(color, skyFor(wr) * 0.8, wf * w * 0.85);
+	}
+#endif
 	if (blockId == 10010.0) { // glowing blocks shine with their own colour (and feed the bloom)
 		float lum = dot(albedo.rgb, vec3(0.3, 0.6, 0.1));
 		color += albedo.rgb * (0.6 + lum * 2.4) * EMISSIVE_GLOW;

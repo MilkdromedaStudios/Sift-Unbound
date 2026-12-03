@@ -36,7 +36,11 @@ colours that pop, all while keeping Minecraft looking like Minecraft.
 * Soft **shadows** from the sun, the moon and the tide light, and **god rays** broken up by clouds, trees and hills.
 * **Blocky clouds** with sunlit tops, shaded sides and dark undersides.
 * **Details that pop**: filmic tonemapping, sharpening, vibrance, contrast, bloom and a light vignette.
+* **Realistic, still vanilla**: eyes adjust to caves and bright days (auto exposure), haze that pools in valleys,
+  rain that darkens the ground and leaves puddles mirroring the sky, natural colour grading.
 * Sky lighting, light through leaves, waving grass, flowers and leaves (Sift plants too), warm torchlight.
+* **Built for frame rate**: hardware-filtered shadows, no shadow work in caves, shadow casters culled beyond the shadow
+  distance, and reflections traced only where they show.
 * The **Overworld, Nether, End and Sift** each have their own lighting; other mods' dimensions use the Overworld's.
 
 ### ⚙️ Options

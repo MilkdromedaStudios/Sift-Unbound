@@ -10,6 +10,7 @@ const bool colortex0MipmapEnabled = true;
 uniform sampler2D colortex0;
 uniform float viewWidth;
 uniform float viewHeight;
+uniform ivec2 eyeBrightnessSmooth;
 
 varying vec2 texcoord;
 
@@ -39,7 +40,15 @@ void main() {
 		}
 		c += glow * BLOOM * 0.22;
 	}
-	c = aces(c * EXPOSURE * 1.1);
+	float exposure = EXPOSURE * 1.1;
+#ifdef AUTO_EXPOSURE
+	#if defined DIM_OVERWORLD || defined DIM_SIFT
+	// eyes adjust slowly (the game smooths eye brightness): out of the sky's reach the view opens up a little
+	float seen = max(float(eyeBrightnessSmooth.y), float(eyeBrightnessSmooth.x) * 0.6) / 240.0;
+	exposure *= mix(1.55, 1.0, smoothstep(0.0, 0.8, seen));
+	#endif
+#endif
+	c = aces(c * exposure);
 	c = pow(c, vec3(1.0 / 2.2));
 	c = clamp((c - 0.5) * CONTRAST + 0.5, 0.0, 1.0);
 	float luma = dot(c, vec3(0.2126, 0.7152, 0.0722));

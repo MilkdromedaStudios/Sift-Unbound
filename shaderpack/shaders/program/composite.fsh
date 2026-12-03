@@ -171,7 +171,8 @@ void main() {
 		float fresnel = 0.02 + 0.98 * pow(1.0 - max(dot(-viewDir, n), 0.0), 5.0);
 		fresnel = ichor ? fresnel * 0.8 : fresnel;
 		vec3 sky = skyFor(r) * smoothstep(0.15, 0.7, skyL);
-		vec4 hit = r.z < 0.0 ? traceReflection(viewPos, r) : vec4(0.0); // rays bouncing back at the camera find nothing
+		// only trace where the reflection will show: not straight down (faint), not back towards the camera
+		vec4 hit = r.z < 0.0 && fresnel > 0.04 ? traceReflection(viewPos, r) : vec4(0.0);
 		vec3 refl = mix(sky, hit.rgb, hit.a);
 		color = mix(color, refl, clamp(fresnel * 0.85, 0.0, 1.0));
 #endif
@@ -282,15 +283,15 @@ void main() {
 	vec3 lp = normalize(shadowLightPosition);
 	if (lp.z < 0.0 && isEyeInWater == 0) {
 		vec3 ls = screenFromView(lp * 100.0);
-		vec2 delta = (ls.xy - uv) / 16.0;
+		vec2 delta = (ls.xy - uv) / 10.0;
 		vec2 s = uv + delta * 0.5;
 		float rays = 0.0;
-		for (int i = 0; i < 16; i++) {
+		for (int i = 0; i < 10; i++) {
 			vec2 c = clamp(s, 0.0, 1.0);
 			rays += texture2D(depthtex0, c).r >= 1.0 ? 1.0 : 0.0;
 			s += delta;
 		}
-		rays /= 16.0;
+		rays /= 10.0;
 		float facing = pow(max(dot(viewDir, lp), 0.0), 4.0);
 		color += direct * rays * facing * 0.1 * GODRAY_STRENGTH * (1.0 - rainStrength * 0.8);
 	}
