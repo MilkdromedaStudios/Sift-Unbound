@@ -4,6 +4,8 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-12-03
+
 ### Fixed
 - **Sifter's Originals water looks like water again**, closer to vanilla but more real:
   - Reflections no longer pick up the sea floor seen through the water. That is what made the broken, overlapping
