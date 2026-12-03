@@ -4,6 +4,8 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
 ### Added
 - **Sifter's Originals: more realistic, still vanilla, and faster.**
   - **Auto exposure**: your eyes adjust. Caves and interiors open up a little, and bright days settle.
