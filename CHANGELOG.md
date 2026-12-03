@@ -4,6 +4,22 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Added
+- **Sifter's Originals: more realistic, still vanilla, and faster.**
+  - **Auto exposure**: your eyes adjust. Caves and interiors open up a little, and bright days settle.
+  - **Wet surfaces**: in rain, ground open to the sky darkens and gathers shallow puddles that mirror the sky.
+  - **Height fog**: haze pools in valleys and thins towards hills and sky.
+
+### Changed
+- **Sifter's Originals runs faster**:
+  - Shadows use hardware filtering. The default softness takes 4 lookups instead of 9, and looks smoother.
+  - No shadow lookups where sky light doesn't reach (caves, interiors).
+  - Shadow casters beyond the shadow distance are no longer drawn.
+  - The End's sky is drawn once instead of twice.
+  - Reflections are only traced where they will show.
+  - God rays and default reflection quality use fewer samples.
+- More natural default colour grading (Vibrance 1.25, Contrast 1.1); the old values are still in the options.
+
 ## [0.6.0] - 2026-12-03
 
 ### Added
