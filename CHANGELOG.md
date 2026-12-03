@@ -4,6 +4,8 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-03
+
 ### Added
 - **Sifter's Originals: realistic underwater, and under-ichor.**
   - Light fades by real distance, colour by colour, into the glow of the water. Ichor is murky violet-teal.
