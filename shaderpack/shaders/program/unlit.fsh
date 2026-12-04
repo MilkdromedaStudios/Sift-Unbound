@@ -3,6 +3,7 @@
 
 uniform sampler2D gtexture;
 uniform vec3 sunPosition;
+uniform vec3 shadowLightPosition;
 uniform vec3 upPosition;
 uniform vec3 fogColor;
 uniform vec3 skyColor;
@@ -51,10 +52,14 @@ void main() {
 	lightColors(direct, ambient);
 	vec3 base = toLinear(c.rgb);
 	#ifdef CLOUD_SHADING
-	// blocky clouds: bright tops, softer sides, dark undersides
-	float up = worldNormal.y;
-	float face = up > 0.5 ? 1.0 : up < -0.5 ? 0.45 : 0.72;
-	c.rgb = base * (ambient * 1.4 + direct * 0.45) * face;
+	// blocky clouds lit like big soft blocks: faces turned to the sun (or moon) are bright, the rest take the sky's light,
+	// undersides are darkest, and the edges glow a little when you look towards the light through them
+	vec3 L = normalize(mat3(gbufferModelViewInverse) * shadowLightPosition);
+	vec3 wn = normalize(worldNormal);
+	float sunlit = max(dot(wn, L), 0.0);
+	float skyFace = 0.55 + 0.45 * wn.y;
+	float through = pow(max(dot(normalize(mat3(gbufferModelViewInverse) * viewPos), L), 0.0), 6.0);
+	c.rgb = base * (ambient * 1.5 * skyFace + direct * (0.12 + 0.5 * sunlit + 0.35 * through));
 	#else
 	c.rgb = base * (ambient * 1.4 + direct * 0.35);
 	#endif

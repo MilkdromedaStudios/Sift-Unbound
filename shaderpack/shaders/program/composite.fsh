@@ -59,6 +59,41 @@ float caustic(vec3 p, vec3 L, float scale, float t) {
 	return pow(1.0 - abs(c1 - c2), 6.0);
 }
 
+#ifdef SSAO
+// The surface normal at a pixel, rebuilt from depth (using whichever neighbour is on the same surface).
+vec3 normalFromDepth(vec2 uv, vec3 p) {
+	vec2 px = vec2(1.0 / viewWidth, 1.0 / viewHeight);
+	vec3 r = viewFromScreen(uv + vec2(px.x, 0.0), texture2D(depthtex0, uv + vec2(px.x, 0.0)).r) - p;
+	vec3 l = p - viewFromScreen(uv - vec2(px.x, 0.0), texture2D(depthtex0, uv - vec2(px.x, 0.0)).r);
+	vec3 u = viewFromScreen(uv + vec2(0.0, px.y), texture2D(depthtex0, uv + vec2(0.0, px.y)).r) - p;
+	vec3 d = p - viewFromScreen(uv - vec2(0.0, px.y), texture2D(depthtex0, uv - vec2(0.0, px.y)).r);
+	vec3 n = normalize(cross(abs(r.z) < abs(l.z) ? r : l, abs(u.z) < abs(d.z) ? u : d));
+	return dot(n, p) > 0.0 ? -n : n;
+}
+
+// Ambient occlusion: how much of the open half-space above this point is blocked by nearby geometry. A fixed set of 8
+// directions (no per-pixel noise, so no speckle), spread from close to far.
+float ambientOcclusion(vec2 uv, vec3 p) {
+	vec3 n = normalFromDepth(uv, p);
+	vec3 tng = normalize(cross(n, abs(n.y) < 0.99 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+	vec3 btn = cross(n, tng);
+	float radius = 0.7;
+	float occ = 0.0;
+	for (int i = 0; i < 8; i++) {
+		float a = float(i) * 2.399963;
+		float z = (float(i) + 0.5) / 8.0;
+		float rr = sqrt(1.0 - z * z);
+		vec3 dir = tng * (cos(a) * rr) + btn * (sin(a) * rr) + n * z;
+		vec3 sp = p + dir * radius * mix(0.25, 1.0, float(i) / 7.0);
+		vec3 ss = screenFromView(sp);
+		float sceneZ = viewFromScreen(ss.xy, texture2D(depthtex0, ss.xy).r).z;
+		float inRange = smoothstep(0.0, 1.0, radius / max(abs(p.z - sceneZ), 0.001));
+		occ += (sceneZ >= sp.z + 0.02 ? 1.0 : 0.0) * inRange;
+	}
+	return 1.0 - occ / 8.0;
+}
+#endif
+
 #ifdef WATER_REFLECTIONS
 // Marches the reflected ray across the screen until it passes behind something that is not water itself (so it never
 // "hits" the sea floor seen through the water, or its own surface). rgb = what it hit, a = confidence.
@@ -120,6 +155,17 @@ void main() {
 	vec3 viewDir = normalize(viewPos);
 	vec3 direct, ambient;
 	lightColors(direct, ambient);
+
+#ifdef SSAO
+	// soft contact shadows nearby (not on the held item, the sky or water surfaces)
+	if (depth0 < 1.0 && depth0 > 0.56 && texture2D(colortex2, uv).a < 0.25) {
+		float dist = length(viewPos);
+		float fade = 1.0 - smoothstep(16.0, 40.0, dist);
+		if (fade > 0.0) {
+			color *= mix(1.0, ambientOcclusion(uv, viewPos), SSAO_STRENGTH * fade);
+		}
+	}
+#endif
 
 	// ---- the sky itself
 	if (depth0 >= 1.0) {

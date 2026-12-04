@@ -23,8 +23,8 @@ colours that pop, all while keeping Minecraft looking like Minecraft.
 * A gentle sway, a faint colour fringe and darker edges, as through a diving mask.
 
 ### 🕳️ A black hole over the End
-* A **giant purple black hole** hangs in the End's sky: a swirling, tilted accretion disc that orbits faster near the
-  centre, a burning photon ring, the disc's far side lensed up over the top, and stars and nebula bent around it.
+* A **giant purple black hole** fills a big piece of the End's sky: a swirling, tilted accretion disc that orbits faster near the
+  centre, bluer and brighter on the side spinning towards you, a burning photon ring, the disc's far side lensed up over the top, and stars and nebula bent around it.
 * **Violet lightning** cracks out of the disc every few seconds, forking across the sky and flashing the End islands purple.
 
 ### 🌌 The Sift
@@ -34,7 +34,9 @@ colours that pop, all while keeping Minecraft looking like Minecraft.
 
 ### ☀️ Everywhere
 * Soft **shadows** from the sun, the moon and the tide light, and **god rays** broken up by clouds, trees and hills.
-* **Blocky clouds** with sunlit tops, shaded sides and dark undersides.
+* **Blocky clouds** lit from the sun's or moon's real direction, with dark undersides and edges that glow against the light.
+* **Ambient occlusion**: soft contact shadows where blocks meet, under overhangs and around mobs, with no speckle.
+* **Sunrises and sunsets** that glow orange along the horizon around the sun, and a bluish **night eye** in the dark.
 * **Details that pop**: filmic tonemapping, sharpening, vibrance, contrast, bloom and a light vignette.
 * **Realistic, still vanilla**: eyes adjust to caves and bright days (auto exposure), haze that pools in valleys,
   rain that darkens the ground and leaves puddles mirroring the sky, natural colour grading.
@@ -44,7 +46,7 @@ colours that pop, all while keeping Minecraft looking like Minecraft.
 * The **Overworld, Nether, End and Sift** each have their own lighting; other mods' dimensions use the Overworld's.
 
 ### ⚙️ Options
-Profiles from **Potato** to **Ultra**, plus every effect on its own: underwater clarity, wave height, reflection quality, black hole size,
+Profiles from **Potato** to **Ultra**, plus every effect on its own: underwater clarity, wave height, reflection quality, ambient occlusion, black hole size,
 seconds between lightning strikes, god ray strength, Sift veil strength, shadows, bloom and more.
 
 **Needs Iris** (with Sodium) on Minecraft 26.3. Put the zip in `.minecraft/shaderpacks` and pick it in Options → Video
