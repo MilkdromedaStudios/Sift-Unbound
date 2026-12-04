@@ -4,6 +4,15 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+### Added
+- Sifter's Originals: ambient occlusion — soft contact shadows where blocks meet, under overhangs and around mobs, with a fixed pattern so there is no speckle (Ambient Occlusion and Occlusion Strength, off on the Potato and Low profiles).
+- Sifter's Originals: Night Eye — in very dim light colours fade and shift towards blue, like your eyes at night.
+
+### Changed
+- Sifter's Originals: the End's black hole is much bigger by default (size 0.2, now up to 0.32), and its disc is colour-shifted by its spin, bluer and brighter on the side turning towards you.
+- Sifter's Originals: clouds are lit from the sun's or moon's real direction and their edges glow when you look towards the light through them.
+- Sifter's Originals: sunrises and sunsets glow orange along the horizon, strongest around the sun.
+
 ## [0.7.0] - 2026-12-03
 
 ### Added

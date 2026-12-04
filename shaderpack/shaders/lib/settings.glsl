@@ -15,6 +15,8 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 #define WATER_SHINE // Sun glints on water and ichor
 #define SKY_LIGHTING // Surfaces facing the sky pick up its colour; undersides get warm bounced light
 #define EMISSIVE_GLOW 1.0 // [0.0 0.5 1.0 1.5 2.0]
+#define SSAO // Ambient occlusion: soft contact shadows in corners, under overhangs and around mobs
+#define SSAO_STRENGTH 0.6 // [0.3 0.45 0.6 0.8 1.0]
 #define WET_SURFACES // In rain, open ground darkens and gathers puddles that mirror the sky
 
 // ---- water
@@ -33,7 +35,7 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 
 // ---- skies
 #define END_BLACK_HOLE // A giant purple black hole in the End's sky
-#define BLACK_HOLE_SIZE 0.11 // [0.06 0.08 0.11 0.14 0.18]
+#define BLACK_HOLE_SIZE 0.2 // [0.11 0.15 0.2 0.26 0.32]
 #define END_LIGHTNING // Violet lightning cracks out of the black hole and lights up the End
 #define LIGHTNING_INTERVAL 5.0 // [2.0 3.0 5.0 8.0 12.0]
 #define SIFT_VEIL 0.6 // [0.0 0.3 0.6 1.0]
@@ -48,6 +50,7 @@ const float sunPathRotation = -25.0; // [-40.0 -30.0 -25.0 -15.0 0.0 15.0 25.0]
 
 // ---- post
 #define EXPOSURE 1.0 // [0.7 0.85 1.0 1.15 1.3]
+#define NIGHT_EYE // In the dark, colours fade and shift towards blue, as your eyes do at night
 #define AUTO_EXPOSURE // Eyes adjust: caves and interiors brighten a little, bright days settle
 #define CONTRAST 1.1 // [0.9 1.0 1.05 1.1 1.15 1.2 1.3]
 #define VIBRANCE 1.25 // [0.8 1.0 1.15 1.25 1.3 1.5 1.7 2.0]

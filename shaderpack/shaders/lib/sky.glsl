@@ -8,6 +8,13 @@ vec3 skyGradient(vec3 dir) {
 	vec3 sky = mix(horizon, zenith, smoothstep(-0.05, 0.55, up));
 	float sunGlow = max(dot(dir, normalize(sunPosition)), 0.0);
 	sky += vec3(1.0, 0.75, 0.45) * (pow(sunGlow, 8.0) * 0.35 + pow(sunGlow, 64.0) * 0.8) * (1.0 - rainStrength);
+#if !defined DIM_NETHER && !defined DIM_END
+	// dawn and dusk: light grazing through the thick air near the horizon glows orange, strongest around the sun
+	float sunUp = dot(normalize(sunPosition), normalize(upPosition));
+	float twilight = 1.0 - smoothstep(0.0, 0.3, abs(sunUp + 0.03));
+	float band = exp(-max(up, 0.0) * 7.0) * smoothstep(-0.25, 0.0, up);
+	sky += vec3(1.0, 0.42, 0.16) * twilight * band * (0.15 + 0.85 * pow(sunGlow, 3.0)) * 0.7 * (1.0 - rainStrength);
+#endif
 	return sky * 1.25;
 }
 

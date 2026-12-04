@@ -111,7 +111,10 @@ vec3 endSky(vec3 d) {
 	float streaks = siftFbm2(polar * 1.4 + vec2(rho * 2.0, 0.0)) * 0.7 + siftNoise2(vec2(rho * 9.0, a * 2.0)) * 0.3;
 	float disc = smoothstep(1.35, 1.9, rho) * (1.0 - smoothstep(3.2, 6.8, rho)) * (0.35 + streaks * 1.1);
 	float doppler = 1.0 + 0.65 * (q.x / max(rho, 0.001)); // the side turning towards us is brighter
-	vec3 discCol = mix(vec3(1.0, 0.72, 1.0) * 2.4, vec3(0.5, 0.12, 0.95), smoothstep(1.6, 5.0, rho)) * disc * doppler * (1.0 + flash * 0.6);
+	// hot and white-violet near the hole, deep purple further out; the side coming towards us is bluer, the far one redder
+	vec3 hot = mix(vec3(1.0, 0.62, 0.95), vec3(0.85, 0.8, 1.0), clamp(doppler - 1.0, 0.0, 1.0));
+	vec3 cool = mix(vec3(0.55, 0.1, 0.8), vec3(0.42, 0.16, 1.0), clamp(doppler - 1.0, 0.0, 1.0));
+	vec3 discCol = mix(hot * 2.4, cool, smoothstep(1.6, 5.0, rho)) * disc * doppler * doppler * (1.0 + flash * 0.6);
 	bool front = pr.y < 0.0;
 
 	// the far side of the disc, lensed up and over the top of the hole as a glowing arc

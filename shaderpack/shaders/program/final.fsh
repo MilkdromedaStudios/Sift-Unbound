@@ -48,6 +48,12 @@ void main() {
 	exposure *= mix(1.55, 1.0, smoothstep(0.0, 0.8, seen));
 	#endif
 #endif
+#ifdef NIGHT_EYE
+	// in very dim light the eye loses colour and sees blue best (the Purkinje shift)
+	float lum = dot(c, vec3(0.2126, 0.7152, 0.0722));
+	float dim = 1.0 - smoothstep(0.0, 0.08, lum * exposure);
+	c = mix(c, vec3(lum) * vec3(0.7, 0.85, 1.15), dim * 0.55);
+#endif
 	c = aces(c * exposure);
 	c = pow(c, vec3(1.0 / 2.2));
 	c = clamp((c - 0.5) * CONTRAST + 0.5, 0.0, 1.0);
