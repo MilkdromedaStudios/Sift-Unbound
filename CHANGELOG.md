@@ -4,6 +4,8 @@ All notable changes to The Sift Unbound. Versions follow `MAJOR.MINOR.PATCH`; th
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-04
+
 ### Added
 - Sifter's Originals: ambient occlusion — soft contact shadows where blocks meet, under overhangs and around mobs, with a fixed pattern so there is no speckle (Ambient Occlusion and Occlusion Strength, off on the Potato and Low profiles).
 - Sifter's Originals: Night Eye — in very dim light colours fade and shift towards blue, like your eyes at night.
