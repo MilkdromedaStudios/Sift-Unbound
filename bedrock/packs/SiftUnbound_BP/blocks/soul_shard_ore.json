@@ -24,7 +24,7 @@
 				"sift_unbound:soulshale",
 				"ore"
 			],
-			"minecraft:loot": "loot_tables/sift_unbound/blocks/soul_shard_ore.json",
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/empty.json",
 			"minecraft:geometry": "minecraft:geometry.full_block",
 			"minecraft:material_instances": {
 				"*": {

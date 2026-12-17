@@ -15,6 +15,7 @@ import items  # noqa: E402
 import assets  # noqa: E402
 import recipes  # noqa: E402
 import entities  # noqa: E402
+import client_fx  # noqa: E402
 
 SCRIPT_DEPS = {'@minecraft/server': '2.9.0', '@minecraft/server-ui': '2.2.0'}
 DESCRIPTION = 'The Sift Unbound: a new dimension behind the Warden Portal. Bedrock edition by MilkdromedaStudios.'
@@ -81,6 +82,7 @@ def main():
         'pack.description': DESCRIPTION,
     }
     extra_lang.update(entity_info.get('lang', {}))
+    extra_lang.update(client_fx.write())
     assets.lang(entity_info['ids'], extra_lang)
     assets.sounds()
     assets.title_screen()

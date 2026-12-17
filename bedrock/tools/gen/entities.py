@@ -385,7 +385,7 @@ def plain_copy(src, dst):
 # ------------------------------------------------------------------ mob table
 MOBS = {
     'blub': dict(model='Blub', anim=anim_blub, w=0.55, h=0.55, hp=6, speed=0.22, family=['blub', 'sift', 'animal'],
-                 kind='creature', breed='blub_food', bucket=True, shadow=0.3, egg=('#5fd3c8', '#2f7fa0')),
+                 kind='creature', breed='blub_food', bucket=True, invulnerable=True, shadow=0.3, egg=('#5fd3c8', '#2f7fa0')),
     'soul_wisp': dict(model='SoulWisp', anim=anim_soul_wisp, w=0.4, h=0.4, hp=4, speed=0.4, family=['soul_wisp', 'sift', 'ambient'],
                       kind='ambient', flying=True, shadow=0.0, fire_immune=True),
     'sculk_prowler': dict(model='SculkProwler', anim=anim_prowler, w=0.9, h=0.9, hp=30, damage=5, speed=0.28, armor=2,
@@ -478,7 +478,9 @@ def behaviour(mid, m):
     if m.get('fire_immune'):
         comps['minecraft:fire_immune'] = {}
     if m.get('invulnerable'):
-        comps['minecraft:damage_sensor'] = {'triggers': [{'cause': 'all', 'deals_damage': 'no'}]}
+        # only the void and /kill can hurt it
+        comps['minecraft:damage_sensor'] = {'triggers': [{'cause': 'void', 'deals_damage': 'yes'}, {'cause': 'override', 'deals_damage': 'yes'},
+                                                         {'cause': 'all', 'deals_damage': 'no'}]}
     if m.get('boss'):
         color, name = m['boss']
         comps['minecraft:boss'] = {'should_darken_sky': False, 'hud_range': 64, 'name': name or ''}
@@ -521,6 +523,11 @@ def behaviour(mid, m):
         comps['minecraft:follow_range'] = {'value': m.get('follow', 16), 'max': m.get('follow', 16)}
         goals['minecraft:behavior.hurt_by_target'] = {'priority': 1, 'alert_same_type': bool(m.get('sifter'))}
         targets = [{'filters': {'test': 'is_family', 'subject': 'other', 'value': 'player'}, 'max_dist': m.get('follow', 16)}]
+        if m.get('sifter'):
+            # alertBand / enrageAround: the script tags the culprit and the whole band hunts it without needing to see it
+            targets.insert(0, {'filters': {'all_of': [{'test': 'is_family', 'subject': 'other', 'value': 'player'},
+                                                      {'test': 'has_tag', 'subject': 'other', 'value': f'{NS}:provoked'}]},
+                               'max_dist': m.get('follow', 16), 'must_see': False})
         if m.get('hunts_sifters'):
             targets.append({'filters': {'test': 'is_family', 'subject': 'other', 'value': 'sifter'}, 'max_dist': m.get('follow', 16)})
         goals['minecraft:behavior.nearest_attackable_target'] = {'priority': 2, 'must_see': True, 'reselect_targets': True,
@@ -553,6 +560,20 @@ def behaviour(mid, m):
 
     comps.update(goals)
 
+    # right-click interactions the script handles (Bedrock only lets a player interact when the entity offers one)
+    INTERACT = {
+        'echo_golem': ('minecraft:echo_shard', 'action.interact.sift_unbound.hum'),
+        'singer': (None, 'action.interact.sift_unbound.listen'),
+        'nuzzle': ('minecraft:shears', 'action.interact.shear'),
+        'blub': (nid('soul_water_bucket'), 'action.interact.sift_unbound.bucket'),
+    }
+    if mid in INTERACT:
+        item, text = INTERACT[mid]
+        flt = [{'test': 'is_family', 'subject': 'other', 'value': 'player'}]
+        if item:
+            flt.append({'test': 'has_equipment', 'domain': 'hand', 'subject': 'other', 'value': item})
+        comps['minecraft:interact'] = {'interactions': [{'on_interact': {'filters': {'all_of': flt}}, 'interact_text': text, 'swing': True}]}
+
     groups = {}
     events = {}
     if m.get('breed'):
@@ -567,6 +588,8 @@ def behaviour(mid, m):
             {'weight': 95, 'add': {'component_groups': [f'{NS}:adult']}},
             {'weight': 5, 'add': {'component_groups': [f'{NS}:baby']}}]}
         events[f'{NS}:grow_up'] = {'remove': {'component_groups': [f'{NS}:baby']}, 'add': {'component_groups': [f'{NS}:adult']}}
+        # a blub let out of its bucket keeps its age
+        events[f'{NS}:make_baby'] = {'remove': {'component_groups': [f'{NS}:adult']}, 'add': {'component_groups': [f'{NS}:baby']}}
     if m.get('sifter'):
         # enraged for good: faster, stronger and tougher (the script sets the property, heals and plays the effects)
         groups[f'{NS}:enraged'] = {
@@ -584,6 +607,16 @@ def behaviour(mid, m):
         events['minecraft:entity_spawned'] = {'sequence': [
             {'randomize': [{'weight': 95, 'add': {'component_groups': [f'{NS}:adult']}},
                            {'weight': 5, 'add': {'component_groups': [f'{NS}:baby']}}]}]}
+    # BathingGoal / RechargeGoal: walk to an ichor pool (the script counts the soak and the charge)
+    seek = lambda prio, rng, chance: {'priority': prio, 'search_range': rng, 'search_height': 4, 'tick_interval': 20,
+                                      'start_chance': chance, 'goal_radius': 0.8, 'speed_multiplier': 0.9, 'stay_duration': 12.0,
+                                      'target_selection_method': 'nearest', 'target_blocks': [nid('soul_water')]}
+    if mid == 'blub':
+        groups[f'{NS}:adult']['minecraft:behavior.move_to_block'] = seek(5, 10, 0.25)
+    if mid == 'echo_golem':
+        groups[f'{NS}:recharging'] = {'minecraft:behavior.move_to_block': seek(2, 16, 1.0)}
+        events[f'{NS}:seek_ichor'] = {'add': {'component_groups': [f'{NS}:recharging']}}
+        events[f'{NS}:charged'] = {'remove': {'component_groups': [f'{NS}:recharging']}}
     # the script asks for these to switch AI on and off (Slabber's sleep during the Endure tide, golem recharge)
     if mid in ('slabber', 'echo_golem'):
         groups[f'{NS}:still'] = {'minecraft:movement': {'value': 0.0}}

@@ -27,11 +27,6 @@
 				"use_duration": 0.05,
 				"movement_modifier": 1.0
 			},
-			"minecraft:cooldown": {
-				"category": "sift_unbound:echo_tuner",
-				"duration": 3.0,
-				"type": "use"
-			},
 			"sift_unbound:echo_tuner": {}
 		}
 	}

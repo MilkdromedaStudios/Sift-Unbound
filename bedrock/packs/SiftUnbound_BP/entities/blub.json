@@ -103,6 +103,22 @@
 				"table": "loot_tables/sift_unbound/entities/blub.json"
 			},
 			"minecraft:conditional_bandwidth_optimization": {},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"cause": "void",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "override",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "all",
+						"deals_damage": "no"
+					}
+				]
+			},
 			"minecraft:movement": {
 				"value": 0.22
 			},
@@ -164,6 +180,31 @@
 			"minecraft:behavior.follow_parent": {
 				"priority": 4,
 				"speed_multiplier": 1.1
+			},
+			"minecraft:interact": {
+				"interactions": [
+					{
+						"on_interact": {
+							"filters": {
+								"all_of": [
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "player"
+									},
+									{
+										"test": "has_equipment",
+										"domain": "hand",
+										"subject": "other",
+										"value": "sift_unbound:soul_water_bucket"
+									}
+								]
+							}
+						},
+						"interact_text": "action.interact.sift_unbound.bucket",
+						"swing": true
+					}
+				]
 			}
 		},
 		"component_groups": {
@@ -201,6 +242,20 @@
 							"target": "baby"
 						}
 					}
+				},
+				"minecraft:behavior.move_to_block": {
+					"priority": 5,
+					"search_range": 10,
+					"search_height": 4,
+					"tick_interval": 20,
+					"start_chance": 0.25,
+					"goal_radius": 0.8,
+					"speed_multiplier": 0.9,
+					"stay_duration": 12.0,
+					"target_selection_method": "nearest",
+					"target_blocks": [
+						"sift_unbound:soul_water"
+					]
 				}
 			}
 		},
@@ -245,6 +300,18 @@
 				"add": {
 					"component_groups": [
 						"sift_unbound:adult"
+					]
+				}
+			},
+			"sift_unbound:make_baby": {
+				"remove": {
+					"component_groups": [
+						"sift_unbound:adult"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"sift_unbound:baby"
 					]
 				}
 			}

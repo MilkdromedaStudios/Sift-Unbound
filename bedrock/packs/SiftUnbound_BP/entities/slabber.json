@@ -243,6 +243,18 @@
 					]
 				}
 			},
+			"sift_unbound:make_baby": {
+				"remove": {
+					"component_groups": [
+						"sift_unbound:adult"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"sift_unbound:baby"
+					]
+				}
+			},
 			"sift_unbound:stop": {
 				"add": {
 					"component_groups": [

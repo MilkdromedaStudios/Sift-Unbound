@@ -1,0 +1,28 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:fog_settings": {
+		"description": {
+			"identifier": "sift_unbound:thrive"
+		},
+		"distance": {
+			"air": {
+				"fog_start": 0.8,
+				"fog_end": 1.0,
+				"fog_color": "#ffbd98",
+				"render_distance_type": "render"
+			},
+			"weather": {
+				"fog_start": 0.4,
+				"fog_end": 0.8,
+				"fog_color": "#ffbd98",
+				"render_distance_type": "render"
+			},
+			"water": {
+				"fog_start": 0,
+				"fog_end": 24,
+				"fog_color": "#2fa7b4",
+				"render_distance_type": "fixed"
+			}
+		}
+	}
+}

@@ -34,6 +34,12 @@ See the [Armor & Gear guide](wiki/Armor-and-Gear.md) for crafting and balance. E
 
 Everything (textures, models, sounds, music) is original and made for this project. See the **[GitHub Wiki](https://github.com/MilkdromedaStudios/Sift-Unbound/wiki)**.
 
+## Bedrock edition
+
+A Bedrock add-on with the Sift as its own dimension, the Warden Portal, ichor, the tides, every mob and the
+advancements (as a Sift Journal) lives in [`bedrock/`](bedrock/README.md). Build it with `npm run all` there; the
+result is `bedrock/dist/SiftUnbound.mcaddon`.
+
 ## Install
 
 1. Install [Fabric Loader](https://fabricmc.net/use/) ≥ 0.20.1 for **Minecraft 26.3**, plus [Fabric API](https://modrinth.com/mod/fabric-api).

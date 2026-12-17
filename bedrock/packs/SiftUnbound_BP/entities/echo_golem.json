@@ -148,9 +148,50 @@
 					"subject": "other",
 					"value": "blub"
 				}
+			},
+			"minecraft:interact": {
+				"interactions": [
+					{
+						"on_interact": {
+							"filters": {
+								"all_of": [
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "player"
+									},
+									{
+										"test": "has_equipment",
+										"domain": "hand",
+										"subject": "other",
+										"value": "minecraft:echo_shard"
+									}
+								]
+							}
+						},
+						"interact_text": "action.interact.sift_unbound.hum",
+						"swing": true
+					}
+				]
 			}
 		},
 		"component_groups": {
+			"sift_unbound:recharging": {
+				"minecraft:behavior.move_to_block": {
+					"priority": 2,
+					"search_range": 16,
+					"search_height": 4,
+					"tick_interval": 20,
+					"start_chance": 1.0,
+					"goal_radius": 0.8,
+					"speed_multiplier": 0.9,
+					"stay_duration": 12.0,
+					"target_selection_method": "nearest",
+					"target_blocks": [
+						"sift_unbound:soul_water"
+					]
+				}
+			},
 			"sift_unbound:still": {
 				"minecraft:movement": {
 					"value": 0.0
@@ -158,6 +199,20 @@
 			}
 		},
 		"events": {
+			"sift_unbound:seek_ichor": {
+				"add": {
+					"component_groups": [
+						"sift_unbound:recharging"
+					]
+				}
+			},
+			"sift_unbound:charged": {
+				"remove": {
+					"component_groups": [
+						"sift_unbound:recharging"
+					]
+				}
+			},
 			"sift_unbound:stop": {
 				"add": {
 					"component_groups": [

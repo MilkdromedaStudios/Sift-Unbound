@@ -381,6 +381,7 @@ def fence_gate(bid, texture, *, hardness, blast, color, tags, sound):
         'posts': True, 'closed': f"!q.block_state('{NS}:open')", 'open': f"q.block_state('{NS}:open')"}}
     c['minecraft:material_instances'] = {'*': mat(texture)}
     c[f'{NS}:fence_gate'] = {}
+    c['minecraft:redstone_consumer'] = {'min_power': 0}
     c['minecraft:connection_rule'] = {'accepts_connections_from': 'only_fences'}
     perms = []
     for d in DIRS:
@@ -412,6 +413,7 @@ def door(bid, bottom, top, *, hardness, color, tags, sound):
     c['minecraft:material_instances'] = {'*': mat(bottom, 'alpha_test')}
     c['minecraft:movable'] = {'movement_type': 'popped'}
     c[f'{NS}:door'] = {}
+    c['minecraft:redstone_consumer'] = {'min_power': 0}
     perms = [{'condition': "q.block_state('minecraft:multi_block_part') == 1",
               'components': {'minecraft:material_instances': {'*': mat(top, 'alpha_test')},
                              'minecraft:loot': empty_loot()}}]
@@ -454,6 +456,7 @@ def trapdoor(bid, texture, *, hardness, color, tags, sound):
         'open': f"q.block_state('{NS}:open')"}}
     c['minecraft:material_instances'] = {'*': mat(texture, 'alpha_test')}
     c[f'{NS}:trapdoor'] = {}
+    c['minecraft:redstone_consumer'] = {'min_power': 0}
     perms = []
     for d in DIRS:
         perms.append(dir_perm(d, f"q.block_state('{NS}:open')", {
@@ -536,7 +539,7 @@ def pressure_plate(bid, texture, *, sound, color):
 # ------------------------------------------------------------------ plants
 GROUND = ['sift_grass_block', 'sift_soil', 'sift_sculk', 'dark_sift_sculk', 'sift_sand']
 VANILLA_GROUND = ['minecraft:grass_block', 'minecraft:dirt', 'minecraft:coarse_dirt', 'minecraft:podzol', 'minecraft:moss_block',
-                  'minecraft:rooted_dirt', 'minecraft:mycelium', 'minecraft:farmland', 'minecraft:mud', 'minecraft:muddy_mangrove_roots']
+                  'minecraft:dirt_with_roots', 'minecraft:mycelium', 'minecraft:farmland', 'minecraft:mud', 'minecraft:muddy_mangrove_roots']
 
 
 def plant_filter(extra=()):
@@ -617,7 +620,7 @@ def build():
               tags=STONE_TAGS, loot_path=stone_loot('chiseled_soulshale'))
     full_cube('soul_shard_ore', t('soul_shard_ore'), hardness=4.0, blast=6, light=4, color='cyan', sound='deepslate',
               tags=STONE_TAGS + ('ore',), group='minecraft:itemGroup.name.ore',
-              loot_path=loot('soul_shard_ore', [pool('soul_shard', count={'min': 1, 'max': 2}, conditions=[PICKAXE])]),
+              loot_path=empty_loot(),  # rolled by the script: silk touch, fortune and experience
               extra={f'{NS}:ore': {}})
     full_cube('soul_shard_block', t('soul_shard_block'), hardness=3.0, blast=6, light=10, color='diamond', sound='amethyst_block',
               tags=('minecraft:is_pickaxe_item_destructible',), loot_path=stone_loot('soul_shard_block'))

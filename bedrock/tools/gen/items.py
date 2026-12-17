@@ -89,7 +89,6 @@ def build():
         'minecraft:rarity': 'rare',
         'minecraft:hand_equipped': True,
         'minecraft:use_modifiers': {'use_duration': 0.05, 'movement_modifier': 1.0},
-        'minecraft:cooldown': {'category': 'sift_unbound:echo_tuner', 'duration': 3.0, 'type': 'use'},
         f'{NS}:echo_tuner': {},
     }, category='equipment', group='minecraft:itemGroup.name.tools')
     item('soul_shard', {'minecraft:max_stack_size': 64})
@@ -103,11 +102,13 @@ def build():
     item('soul_water_bucket', {
         'minecraft:max_stack_size': 1,
         'minecraft:liquid_clipped': True,
+        'minecraft:use_modifiers': {'use_duration': 0.05, 'movement_modifier': 1.0},
         f'{NS}:ichor_bucket': {},
     }, group='minecraft:itemGroup.name.bucket')
     item('blub_bucket', {
         'minecraft:max_stack_size': 1,
         'minecraft:liquid_clipped': True,
+        'minecraft:use_modifiers': {'use_duration': 0.05, 'movement_modifier': 1.0},
         f'{NS}:blub_bucket': {},
     }, group='minecraft:itemGroup.name.bucket')
     item('pollen_glob', {

@@ -57,7 +57,10 @@
 			"minecraft:movable": {
 				"movement_type": "popped"
 			},
-			"sift_unbound:door": {}
+			"sift_unbound:door": {},
+			"minecraft:redstone_consumer": {
+				"min_power": 0
+			}
 		},
 		"permutations": [
 			{

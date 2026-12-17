@@ -54,7 +54,10 @@
 					"render_method": "alpha_test"
 				}
 			},
-			"sift_unbound:trapdoor": {}
+			"sift_unbound:trapdoor": {},
+			"minecraft:redstone_consumer": {
+				"min_power": 0
+			}
 		},
 		"permutations": [
 			{

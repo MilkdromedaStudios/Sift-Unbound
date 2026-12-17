@@ -109,6 +109,14 @@
 			"minecraft:damage_sensor": {
 				"triggers": [
 					{
+						"cause": "void",
+						"deals_damage": "yes"
+					},
+					{
+						"cause": "override",
+						"deals_damage": "yes"
+					},
+					{
 						"cause": "all",
 						"deals_damage": "no"
 					}
@@ -148,6 +156,25 @@
 			"minecraft:behavior.move_towards_home_restriction": {
 				"priority": 2,
 				"speed_multiplier": 0.7
+			},
+			"minecraft:interact": {
+				"interactions": [
+					{
+						"on_interact": {
+							"filters": {
+								"all_of": [
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "player"
+									}
+								]
+							}
+						},
+						"interact_text": "action.interact.sift_unbound.listen",
+						"swing": true
+					}
+				]
 			}
 		}
 	}
