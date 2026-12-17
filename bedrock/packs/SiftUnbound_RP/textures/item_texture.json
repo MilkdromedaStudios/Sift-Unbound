@@ -8,8 +8,17 @@
 		"sift_unbound_blub_jelly": {
 			"textures": "textures/items/sift_unbound/blub_jelly"
 		},
+		"sift_unbound_blub_spawn_egg": {
+			"textures": "textures/items/sift_unbound/blub_spawn_egg"
+		},
+		"sift_unbound_echo_golem_spawn_egg": {
+			"textures": "textures/items/sift_unbound/echo_golem_spawn_egg"
+		},
 		"sift_unbound_echo_tuner": {
 			"textures": "textures/items/sift_unbound/echo_tuner"
+		},
+		"sift_unbound_harmonizer_spawn_egg": {
+			"textures": "textures/items/sift_unbound/harmonizer_spawn_egg"
 		},
 		"sift_unbound_humbler_antenna": {
 			"textures": "textures/items/sift_unbound/humbler_antenna"
@@ -38,8 +47,17 @@
 		"sift_unbound_monarch_sash": {
 			"textures": "textures/items/sift_unbound/monarch_sash"
 		},
+		"sift_unbound_monarch_spawn_egg": {
+			"textures": "textures/items/sift_unbound/monarch_spawn_egg"
+		},
 		"sift_unbound_monarch_talons": {
 			"textures": "textures/items/sift_unbound/monarch_talons"
+		},
+		"sift_unbound_nester_spawn_egg": {
+			"textures": "textures/items/sift_unbound/nester_spawn_egg"
+		},
+		"sift_unbound_nuzzle_spawn_egg": {
+			"textures": "textures/items/sift_unbound/nuzzle_spawn_egg"
 		},
 		"sift_unbound_pallid_door": {
 			"textures": "textures/items/sift_unbound/pallid_door"
@@ -50,8 +68,23 @@
 		"sift_unbound_pollen_glob": {
 			"textures": "textures/items/sift_unbound/pollen_glob"
 		},
+		"sift_unbound_pollinator_spawn_egg": {
+			"textures": "textures/items/sift_unbound/pollinator_spawn_egg"
+		},
+		"sift_unbound_scavenger_spawn_egg": {
+			"textures": "textures/items/sift_unbound/scavenger_spawn_egg"
+		},
+		"sift_unbound_sculk_prowler_spawn_egg": {
+			"textures": "textures/items/sift_unbound/sculk_prowler_spawn_egg"
+		},
+		"sift_unbound_seedling_spawn_egg": {
+			"textures": "textures/items/sift_unbound/seedling_spawn_egg"
+		},
 		"sift_unbound_sentinel_quill": {
 			"textures": "textures/items/sift_unbound/sentinel_quill"
+		},
+		"sift_unbound_sentinel_spawn_egg": {
+			"textures": "textures/items/sift_unbound/sentinel_spawn_egg"
 		},
 		"sift_unbound_short_sift_grass": {
 			"textures": "textures/blocks/sift_unbound/short_sift_grass"
@@ -68,6 +101,12 @@
 		"sift_unbound_sifter_robe": {
 			"textures": "textures/items/sift_unbound/sifter_robe"
 		},
+		"sift_unbound_singer_spawn_egg": {
+			"textures": "textures/items/sift_unbound/singer_spawn_egg"
+		},
+		"sift_unbound_slabber_spawn_egg": {
+			"textures": "textures/items/sift_unbound/slabber_spawn_egg"
+		},
 		"sift_unbound_soul_bolt": {
 			"textures": "textures/items/sift_unbound/soul_bolt"
 		},
@@ -76,6 +115,12 @@
 		},
 		"sift_unbound_soul_water_bucket": {
 			"textures": "textures/items/sift_unbound/soul_water_bucket"
+		},
+		"sift_unbound_soul_wisp_spawn_egg": {
+			"textures": "textures/items/sift_unbound/soul_wisp_spawn_egg"
+		},
+		"sift_unbound_sprout_spawn_egg": {
+			"textures": "textures/items/sift_unbound/sprout_spawn_egg"
 		},
 		"sift_unbound_tall_sift_grass": {
 			"textures": "textures/blocks/sift_unbound/tall_sift_grass_top"

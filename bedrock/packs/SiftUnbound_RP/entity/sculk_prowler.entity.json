@@ -1,0 +1,44 @@
+{
+	"format_version": "1.10.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "sift_unbound:sculk_prowler",
+			"materials": {
+				"default": "entity_emissive_alpha"
+			},
+			"textures": {
+				"sculk_prowler": "textures/entity/sift_unbound/sculk_prowler"
+			},
+			"geometry": {
+				"default": "geometry.sift_unbound.sculk_prowler"
+			},
+			"animations": {
+				"main": "animation.sift_unbound.sculk_prowler.main"
+			},
+			"scripts": {
+				"pre_animation": [
+					"v.walk = q.modified_distance_moved;",
+					"v.speed = math.min(q.modified_move_speed, 1.0);",
+					"v.t = q.life_time * 20.0;",
+					"v.attack = q.property('sift_unbound:attack');",
+					"v.special = q.property('sift_unbound:special');",
+					"v.extra = q.property('sift_unbound:extra');",
+					"v.sing = q.property('sift_unbound:sing');",
+					"v.progress = q.property('sift_unbound:progress');",
+					"v.flag = q.property('sift_unbound:flag');"
+				],
+				"animate": [
+					"main"
+				],
+				"scale": "1.0"
+			},
+			"render_controllers": [
+				"controller.render.sift_unbound.sculk_prowler"
+			],
+			"spawn_egg": {
+				"texture": "sift_unbound_sculk_prowler_spawn_egg",
+				"texture_index": 0
+			}
+		}
+	}
+}

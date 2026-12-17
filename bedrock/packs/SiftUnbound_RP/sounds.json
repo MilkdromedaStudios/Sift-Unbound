@@ -1,0 +1,201 @@
+{
+	"entity_sounds": {
+		"entities": {
+			"sift_unbound:blub": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.blub.ambient",
+					"hurt": "sift_unbound.entity.blub.hurt",
+					"death": "sift_unbound.entity.blub.death",
+					"jump": "sift_unbound.entity.blub.jump"
+				}
+			},
+			"sift_unbound:soul_wisp": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.soul_wisp.ambient",
+					"hurt": "sift_unbound.entity.soul_wisp.hurt",
+					"death": "sift_unbound.entity.soul_wisp.death"
+				}
+			},
+			"sift_unbound:sculk_prowler": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.sculk_prowler.ambient",
+					"hurt": "sift_unbound.entity.sculk_prowler.hurt",
+					"death": "sift_unbound.entity.sculk_prowler.death"
+				}
+			},
+			"sift_unbound:nuzzle": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.nuzzle.ambient",
+					"hurt": "sift_unbound.entity.nuzzle.hurt",
+					"death": "sift_unbound.entity.nuzzle.death"
+				}
+			},
+			"sift_unbound:slabber": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.slabber.ambient",
+					"hurt": "sift_unbound.entity.slabber.hurt",
+					"death": "sift_unbound.entity.slabber.death"
+				}
+			},
+			"sift_unbound:echo_golem": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.echo_golem.ambient",
+					"hurt": "sift_unbound.entity.echo_golem.hurt",
+					"death": "sift_unbound.entity.echo_golem.death"
+				}
+			},
+			"sift_unbound:singer": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.singer.ambient"
+				}
+			},
+			"sift_unbound:seedling": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.seedling.ambient",
+					"hurt": "sift_unbound.entity.seedling.hurt",
+					"death": "sift_unbound.entity.seedling.death"
+				}
+			},
+			"sift_unbound:nester": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.nester.ambient",
+					"hurt": "sift_unbound.entity.nester.hurt",
+					"death": "sift_unbound.entity.nester.death"
+				}
+			},
+			"sift_unbound:pollinator": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.pollinator.ambient",
+					"hurt": "sift_unbound.entity.pollinator.hurt",
+					"death": "sift_unbound.entity.pollinator.death"
+				}
+			},
+			"sift_unbound:sentinel": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.sentinel.ambient",
+					"hurt": "sift_unbound.entity.sentinel.hurt",
+					"death": "sift_unbound.entity.sentinel.death"
+				}
+			},
+			"sift_unbound:sprout": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.sprout.ambient",
+					"hurt": "sift_unbound.entity.sprout.hurt",
+					"death": "sift_unbound.entity.sprout.death"
+				}
+			},
+			"sift_unbound:harmonizer": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.harmonizer.ambient",
+					"hurt": "sift_unbound.entity.harmonizer.hurt",
+					"death": "sift_unbound.entity.harmonizer.death"
+				}
+			},
+			"sift_unbound:scavenger": {
+				"volume": 1.0,
+				"pitch": [
+					0.9,
+					1.1
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.scavenger.ambient",
+					"hurt": "sift_unbound.entity.scavenger.hurt",
+					"death": "sift_unbound.entity.scavenger.death"
+				}
+			},
+			"sift_unbound:monarch": {
+				"volume": 1.0,
+				"pitch": [
+					0.95,
+					1.05
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.monarch.ambient",
+					"hurt": "sift_unbound.entity.monarch.hurt",
+					"death": "sift_unbound.entity.monarch.death"
+				}
+			},
+			"sift_unbound:monarch_echo": {
+				"volume": 1.0,
+				"pitch": [
+					0.6,
+					0.7
+				],
+				"events": {
+					"ambient": "sift_unbound.entity.monarch.ambient",
+					"hurt": "sift_unbound.entity.monarch.hurt",
+					"death": "sift_unbound.entity.monarch.death"
+				}
+			}
+		}
+	},
+	"block_sounds": {},
+	"individual_event_sounds": {
+		"events": {}
+	}
+}

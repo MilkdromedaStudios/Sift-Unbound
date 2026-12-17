@@ -1,0 +1,52 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.sift_unbound.sentinel.main": {
+			"loop": true,
+			"bones": {
+				"left_leg": {
+					"rotation": [
+						"((math.cos((v.walk*0.6662)*57.29578)*v.speed)*1.1)*57.29578",
+						0,
+						0
+					]
+				},
+				"right_leg": {
+					"rotation": [
+						"(-(math.cos((v.walk*0.6662)*57.29578)*v.speed)*1.1)*57.29578",
+						0,
+						0
+					]
+				},
+				"left_arm": {
+					"rotation": [
+						"(-(math.cos((v.walk*0.6662)*57.29578)*v.speed)*0.8 - v.special*1.4)*57.29578",
+						0,
+						"(0.05)*57.29578"
+					]
+				},
+				"right_arm": {
+					"rotation": [
+						"((math.cos((v.walk*0.6662)*57.29578)*v.speed)*0.8 - v.special*1.4)*57.29578",
+						0,
+						"(-0.05)*57.29578"
+					]
+				},
+				"head": {
+					"rotation": [
+						"((q.target_x_rotation/57.29578))*57.29578",
+						"((q.target_y_rotation/57.29578) + (v.special > 0.0 ? math.sin((v.t*2.2)*57.29578)*0.55*v.special : 0.0))*57.29578",
+						0
+					]
+				},
+				"crest": {
+					"scale": [
+						1,
+						"1.0 + v.special*0.3",
+						"1.0 + v.special*0.35"
+					]
+				}
+			}
+		}
+	}
+}
