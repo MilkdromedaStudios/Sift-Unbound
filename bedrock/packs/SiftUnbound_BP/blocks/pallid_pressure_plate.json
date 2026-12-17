@@ -1,0 +1,92 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:pallid_pressure_plate",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.pressurePlate"
+			},
+			"states": {
+				"sift_unbound:pressed": [
+					false,
+					true
+				]
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:pallid_pressure_plate.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.5
+			},
+			"minecraft:map_color": "#ffffff",
+			"minecraft:tags": [
+				"wood",
+				"pressure_plate"
+			],
+			"minecraft:geometry": {
+				"identifier": "geometry.sift_unbound.pressure_plate",
+				"bone_visibility": {
+					"up": "!q.block_state('sift_unbound:pressed')",
+					"down": "q.block_state('sift_unbound:pressed')"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_pallid_planks",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:collision_box": false,
+			"minecraft:selection_box": {
+				"origin": [
+					-7,
+					0,
+					-7
+				],
+				"size": [
+					14,
+					1,
+					14
+				]
+			},
+			"minecraft:tick": {
+				"interval_range": [
+					10,
+					10
+				],
+				"looping": true
+			},
+			"sift_unbound:pressure_plate": {},
+			"minecraft:redstone_producer": {
+				"power": 0
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"up"
+						]
+					}
+				]
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "down"
+					}
+				}
+			}
+		]
+	}
+}

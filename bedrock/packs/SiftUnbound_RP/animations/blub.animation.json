@@ -1,0 +1,96 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.sift_unbound.blub.main": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"position": [
+						0,
+						"-(((22.0 - (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*2.0) - 22))",
+						0
+					],
+					"scale": [
+						"(1.0 + math.sin((v.t*0.25)*57.29578)*0.025 + (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.06)",
+						"2.0 - (1.0 + math.sin((v.t*0.25)*57.29578)*0.025 + (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.06)",
+						"(1.0 + math.sin((v.t*0.25)*57.29578)*0.025 + (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.06)"
+					],
+					"rotation": [
+						0,
+						"q.target_y_rotation*0.3",
+						0
+					]
+				},
+				"left_ear": {
+					"rotation": [
+						"(-(math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.4)*57.29578",
+						0,
+						"(-0.12 - math.sin((v.t*0.2)*57.29578)*0.08 - (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.3)*57.29578"
+					]
+				},
+				"right_ear": {
+					"rotation": [
+						"(-(math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.4)*57.29578",
+						0,
+						"(0.12 + math.sin((v.t*0.2 + 1.0)*57.29578)*0.08 + (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*0.3)*57.29578"
+					]
+				},
+				"antenna": {
+					"rotation": [
+						"(-0.35)*57.29578 - -20.0535",
+						0,
+						"(math.sin((v.t*0.15)*57.29578)*0.12)*57.29578"
+					]
+				},
+				"leg0": {
+					"rotation": [
+						"(math.cos((v.walk*1.2)*57.29578)*1.1*v.speed2)*57.29578",
+						0,
+						0
+					],
+					"position": [
+						0,
+						"-(((22.0 - (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*1.5) - 22))",
+						0
+					]
+				},
+				"leg1": {
+					"rotation": [
+						"(math.cos((v.walk*1.2 + 3.14159)*57.29578)*1.1*v.speed2)*57.29578",
+						0,
+						0
+					],
+					"position": [
+						0,
+						"-(((22.0 - (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*1.5) - 22))",
+						0
+					]
+				},
+				"leg2": {
+					"rotation": [
+						"(math.cos((v.walk*1.2)*57.29578)*1.1*v.speed2)*57.29578",
+						0,
+						0
+					],
+					"position": [
+						0,
+						"-(((22.0 - (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*1.5) - 22))",
+						0
+					]
+				},
+				"leg3": {
+					"rotation": [
+						"(math.cos((v.walk*1.2 + 3.14159)*57.29578)*1.1*v.speed2)*57.29578",
+						0,
+						0
+					],
+					"position": [
+						0,
+						"-(((22.0 - (math.abs(math.sin((v.walk*0.55)*57.29578))*v.speed2)*1.5) - 22))",
+						0
+					]
+				}
+			}
+		}
+	}
+}

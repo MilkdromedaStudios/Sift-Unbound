@@ -1,0 +1,33 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:echo_tuner",
+			"menu_category": {
+				"category": "equipment",
+				"group": "minecraft:itemGroup.name.tools"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_echo_tuner"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "item.sift_unbound:echo_tuner.name"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:durability": {
+				"max_durability": 16
+			},
+			"minecraft:rarity": "rare",
+			"minecraft:hand_equipped": true,
+			"minecraft:use_modifiers": {
+				"use_duration": 0.05,
+				"movement_modifier": 1.0
+			},
+			"sift_unbound:echo_tuner": {}
+		}
+	}
+}

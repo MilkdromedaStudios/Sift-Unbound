@@ -1,0 +1,22 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:sentinel_quill",
+			"menu_category": {
+				"category": "items"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_sentinel_quill"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "item.sift_unbound:sentinel_quill.name"
+			},
+			"minecraft:max_stack_size": 64
+		}
+	}
+}

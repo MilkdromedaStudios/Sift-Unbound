@@ -1,0 +1,78 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:stripped_pallid_log",
+			"menu_category": {
+				"category": "nature",
+				"group": "minecraft:itemGroup.name.log"
+			},
+			"traits": {
+				"minecraft:placement_position": {
+					"enabled_states": [
+						"minecraft:block_face"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:stripped_pallid_log.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 2.0
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 2.0
+			},
+			"minecraft:map_color": "#ffffff",
+			"minecraft:tags": [
+				"minecraft:is_axe_item_destructible",
+				"wood"
+			],
+			"minecraft:flammable": {
+				"catch_chance_modifier": 5,
+				"destroy_chance_modifier": 5
+			},
+			"minecraft:geometry": "minecraft:geometry.full_block",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_stripped_pallid_log",
+					"render_method": "opaque"
+				},
+				"up": {
+					"texture": "sift_unbound_stripped_pallid_log_top",
+					"render_method": "opaque"
+				},
+				"down": {
+					"texture": "sift_unbound_stripped_pallid_log_top",
+					"render_method": "opaque"
+				}
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'east' || q.block_state('minecraft:block_face') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							90
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'north' || q.block_state('minecraft:block_face') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							90,
+							0,
+							0
+						]
+					}
+				}
+			}
+		]
+	}
+}

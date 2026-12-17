@@ -1,0 +1,35 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:soulshale_bricks",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.stone"
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:soulshale_bricks.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 3.5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 6
+			},
+			"minecraft:map_color": "#4c7f99",
+			"minecraft:tags": [
+				"minecraft:is_pickaxe_item_destructible",
+				"minecraft:stone",
+				"sift_unbound:soulshale"
+			],
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/soulshale_bricks.json",
+			"minecraft:geometry": "minecraft:geometry.full_block",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_soulshale_bricks",
+					"render_method": "opaque"
+				}
+			}
+		}
+	}
+}

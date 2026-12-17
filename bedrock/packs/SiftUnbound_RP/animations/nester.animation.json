@@ -1,0 +1,66 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.sift_unbound.nester.main": {
+			"loop": true,
+			"bones": {
+				"body": {
+					"rotation": [
+						"(math.sin((v.walk*0.75)*57.29578)*0.08*v.speed)*57.29578",
+						0,
+						0
+					]
+				},
+				"neck": {
+					"rotation": [
+						"(-0.3 + math.sin((v.walk*0.75)*57.29578)*0.12*v.speed + v.attack*0.7)*57.29578 - -17.1887",
+						"((q.target_y_rotation/57.29578)*0.6)*57.29578",
+						0
+					]
+				},
+				"head": {
+					"rotation": [
+						"(0.3 + (q.target_x_rotation/57.29578)*0.5)*57.29578 - 17.1887",
+						0,
+						0
+					]
+				},
+				"jaw": {
+					"rotation": [
+						"(0.05 + v.attack*0.8)*57.29578",
+						0,
+						0
+					]
+				},
+				"leg0": {
+					"rotation": [
+						"(math.cos((v.walk*0.75 + 0.0)*57.29578)*1.1*v.speed)*57.29578",
+						0,
+						0
+					]
+				},
+				"leg1": {
+					"rotation": [
+						"(math.cos((v.walk*0.75 + 0.35)*57.29578)*1.1*v.speed)*57.29578",
+						0,
+						0
+					]
+				},
+				"leg2": {
+					"rotation": [
+						"(math.cos((v.walk*0.75 + 3.14159)*57.29578)*1.1*v.speed)*57.29578",
+						0,
+						0
+					]
+				},
+				"leg3": {
+					"rotation": [
+						"(math.cos((v.walk*0.75 + 3.49159)*57.29578)*1.1*v.speed)*57.29578",
+						0,
+						0
+					]
+				}
+			}
+		}
+	}
+}

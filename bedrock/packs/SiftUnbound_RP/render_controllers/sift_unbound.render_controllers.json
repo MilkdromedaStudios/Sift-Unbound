@@ -1,0 +1,208 @@
+{
+	"format_version": "1.10.0",
+	"render_controllers": {
+		"controller.render.sift_unbound.blub": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"arrays": {
+				"textures": {
+					"Array.skins": [
+						"Texture.blub",
+						"Texture.blub_meadows",
+						"Texture.blub_carapace"
+					]
+				}
+			},
+			"textures": [
+				"Array.skins[q.property('sift_unbound:variant')]"
+			],
+			"part_visibility": [
+				{
+					"antenna": "q.property('sift_unbound:variant') == 1"
+				},
+				{
+					"bulb": "q.property('sift_unbound:variant') == 1"
+				}
+			]
+		},
+		"controller.render.sift_unbound.soul_wisp": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.soul_wisp"
+			]
+		},
+		"controller.render.sift_unbound.sculk_prowler": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.sculk_prowler"
+			]
+		},
+		"controller.render.sift_unbound.nuzzle": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:flag') ? Texture.nuzzle_sheared : Texture.nuzzle"
+			]
+		},
+		"controller.render.sift_unbound.slabber": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.slabber"
+			],
+			"part_visibility": [
+				{
+					"leg*": "!q.property('sift_unbound:flag')"
+				}
+			]
+		},
+		"controller.render.sift_unbound.echo_golem": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.echo_golem"
+			]
+		},
+		"controller.render.sift_unbound.singer": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.singer"
+			]
+		},
+		"controller.render.sift_unbound.seedling": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:enraged') ? Texture.seedling_rage : Texture.seedling"
+			]
+		},
+		"controller.render.sift_unbound.nester": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:enraged') ? Texture.nester_rage : Texture.nester"
+			]
+		},
+		"controller.render.sift_unbound.pollinator": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:enraged') ? Texture.pollinator_rage : Texture.pollinator"
+			],
+			"part_visibility": [
+				{
+					"tongue": "q.property('sift_unbound:attack') > 0"
+				}
+			]
+		},
+		"controller.render.sift_unbound.sentinel": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:enraged') ? Texture.sentinel_rage : Texture.sentinel"
+			]
+		},
+		"controller.render.sift_unbound.sprout": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:enraged') ? Texture.sprout_rage : ((q.property('sift_unbound:special') > 0 || q.property('sift_unbound:flag')) ? Texture.sprout_glow : Texture.sprout)"
+			]
+		},
+		"controller.render.sift_unbound.harmonizer": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"q.property('sift_unbound:enraged') ? Texture.harmonizer_rage : Texture.harmonizer"
+			]
+		},
+		"controller.render.sift_unbound.scavenger": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.scavenger"
+			]
+		},
+		"controller.render.sift_unbound.monarch": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.monarch"
+			]
+		},
+		"controller.render.sift_unbound.monarch_echo": {
+			"geometry": "Geometry.default",
+			"materials": [
+				{
+					"*": "Material.default"
+				}
+			],
+			"textures": [
+				"Texture.monarch_echo"
+			]
+		}
+	}
+}

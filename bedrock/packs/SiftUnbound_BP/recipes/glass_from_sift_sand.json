@@ -1,0 +1,21 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_furnace": {
+		"description": {
+			"identifier": "sift_unbound:glass_from_sift_sand"
+		},
+		"tags": [
+			"furnace"
+		],
+		"input": {
+			"item": "sift_unbound:sift_sand"
+		},
+		"output": {
+			"item": "minecraft:glass",
+			"count": 1
+		},
+		"unlock": {
+			"context": "AlwaysUnlocked"
+		}
+	}
+}

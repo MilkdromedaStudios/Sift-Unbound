@@ -1,0 +1,45 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "pack.name",
+		"description": "pack.description",
+		"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00004",
+		"version": [
+			1,
+			0,
+			0
+		],
+		"min_engine_version": [
+			1,
+			26,
+			30
+		]
+	},
+	"modules": [
+		{
+			"type": "resources",
+			"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00005",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00001",
+			"version": [
+				1,
+				0,
+				0
+			]
+		}
+	],
+	"metadata": {
+		"authors": [
+			"MilkdromedaStudios"
+		],
+		"product_type": "addon"
+	}
+}

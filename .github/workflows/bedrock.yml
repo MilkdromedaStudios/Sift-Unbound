@@ -1,0 +1,52 @@
+# Generates, typechecks and bundles the Bedrock add-on, checks the committed packs are up to date, and uploads the .mcaddon.
+name: bedrock
+
+on:
+  push:
+    branches: [main]
+    paths: ["bedrock/**", "src/main/resources/**", ".github/workflows/bedrock.yml"]
+  pull_request:
+    paths: ["bedrock/**", "src/main/resources/**", ".github/workflows/bedrock.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bedrock-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  addon:
+    name: Build the Bedrock add-on
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: bedrock
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: bedrock/package-lock.json
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          npm ci
+          pip install pillow
+      - name: Generate, typecheck, bundle and pack
+        run: npm run all
+      - name: Committed packs match the generators
+        run: git diff --exit-code -- packs ":(exclude)*.png"
+      - name: Upload the add-on
+        uses: actions/upload-artifact@v7
+        with:
+          name: SiftUnbound-bedrock
+          path: bedrock/dist/SiftUnbound.mcaddon

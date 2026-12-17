@@ -1,0 +1,96 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:tall_sift_grass",
+			"menu_category": {
+				"category": "none",
+				"is_hidden_in_commands": false
+			},
+			"traits": {
+				"minecraft:multi_block": {
+					"enabled_states": [
+						"minecraft:multi_block_part"
+					],
+					"direction": "up",
+					"parts": 2
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:tall_sift_grass.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0
+			},
+			"minecraft:map_color": "#f27fa5",
+			"minecraft:tags": [
+				"plant"
+			],
+			"minecraft:flammable": {
+				"catch_chance_modifier": 60,
+				"destroy_chance_modifier": 100
+			},
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/tall_sift_grass.json",
+			"minecraft:geometry": "minecraft:geometry.cross",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_tall_sift_grass_bottom",
+					"render_method": "alpha_test",
+					"ambient_occlusion": 0,
+					"face_dimming": false
+				}
+			},
+			"minecraft:collision_box": false,
+			"minecraft:selection_box": true,
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"up"
+						],
+						"block_filter": [
+							"sift_unbound:sift_grass_block",
+							"sift_unbound:sift_soil",
+							"sift_unbound:sift_sculk",
+							"sift_unbound:dark_sift_sculk",
+							"sift_unbound:sift_sand",
+							"minecraft:grass_block",
+							"minecraft:dirt",
+							"minecraft:coarse_dirt",
+							"minecraft:podzol",
+							"minecraft:moss_block",
+							"minecraft:dirt_with_roots",
+							"minecraft:mycelium",
+							"minecraft:farmland",
+							"minecraft:mud",
+							"minecraft:muddy_mangrove_roots"
+						]
+					}
+				]
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:replaceable": {}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:multi_block_part') == 1",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "sift_unbound_tall_sift_grass_top",
+							"render_method": "alpha_test",
+							"ambient_occlusion": 0,
+							"face_dimming": false
+						}
+					},
+					"minecraft:loot": "loot_tables/sift_unbound/blocks/empty.json"
+				}
+			}
+		]
+	}
+}

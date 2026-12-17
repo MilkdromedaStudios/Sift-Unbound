@@ -1,0 +1,31 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shaped": {
+		"description": {
+			"identifier": "sift_unbound:monarch_mantle"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"pattern": [
+			"# #",
+			"#@#",
+			"###"
+		],
+		"key": {
+			"#": {
+				"item": "sift_unbound:monarch_feather"
+			},
+			"@": {
+				"item": "minecraft:echo_shard"
+			}
+		},
+		"result": {
+			"item": "sift_unbound:monarch_mantle",
+			"count": 1
+		},
+		"unlock": {
+			"context": "AlwaysUnlocked"
+		}
+	}
+}

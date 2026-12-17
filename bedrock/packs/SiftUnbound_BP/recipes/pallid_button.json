@@ -1,0 +1,23 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_shapeless": {
+		"description": {
+			"identifier": "sift_unbound:pallid_button"
+		},
+		"tags": [
+			"crafting_table"
+		],
+		"ingredients": [
+			{
+				"item": "sift_unbound:pallid_planks"
+			}
+		],
+		"result": {
+			"item": "sift_unbound:pallid_button",
+			"count": 1
+		},
+		"unlock": {
+			"context": "AlwaysUnlocked"
+		}
+	}
+}

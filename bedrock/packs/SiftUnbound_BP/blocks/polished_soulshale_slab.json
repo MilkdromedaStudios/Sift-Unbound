@@ -1,0 +1,122 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:polished_soulshale_slab",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.slab"
+			},
+			"states": {
+				"sift_unbound:double": [
+					false,
+					true
+				]
+			},
+			"traits": {
+				"minecraft:placement_position": {
+					"enabled_states": [
+						"minecraft:vertical_half"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:polished_soulshale_slab.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 3.5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 6
+			},
+			"minecraft:map_color": "#4c7f99",
+			"minecraft:tags": [
+				"minecraft:is_pickaxe_item_destructible",
+				"minecraft:stone",
+				"sift_unbound:soulshale"
+			],
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/polished_soulshale_slab.json",
+			"minecraft:geometry": {
+				"identifier": "geometry.sift_unbound.slab",
+				"bone_visibility": {
+					"bottom": "q.block_state('minecraft:vertical_half') == 'bottom' || q.block_state('sift_unbound:double')",
+					"top": "q.block_state('minecraft:vertical_half') == 'top' || q.block_state('sift_unbound:double')"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_polished_soulshale",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:collision_box": [
+				{
+					"min": [
+						0,
+						0,
+						0
+					],
+					"max": [
+						16,
+						8,
+						16
+					]
+				}
+			],
+			"minecraft:selection_box": {
+				"origin": [
+					-8,
+					0,
+					-8
+				],
+				"size": [
+					16,
+					8,
+					16
+				]
+			},
+			"sift_unbound:slab": {}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:vertical_half') == 'top' && !q.block_state('sift_unbound:double')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							8,
+							-8
+						],
+						"size": [
+							16,
+							8,
+							16
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('sift_unbound:double')",
+				"components": {
+					"minecraft:collision_box": true,
+					"minecraft:selection_box": true,
+					"minecraft:loot": "loot_tables/sift_unbound/blocks/polished_soulshale_slab_double.json"
+				}
+			}
+		]
+	}
+}

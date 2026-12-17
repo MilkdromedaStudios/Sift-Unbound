@@ -1,0 +1,22 @@
+{
+  "name": "sift-unbound-bedrock",
+  "version": "1.0.0",
+  "description": "Bedrock add-on build for The Sift Unbound",
+  "scripts": {
+    "gen": "python3 tools/gen/gen.py",
+    "build": "esbuild scripts/src/main.ts --bundle --format=esm --target=es2022 --external:@minecraft/server --external:@minecraft/server-ui --outfile=packs/SiftUnbound_BP/scripts/main.js",
+    "typecheck": "tsc -p scripts/tsconfig.json",
+    "all": "npm run gen && npm run typecheck && npm run build && npm run pack",
+    "pack": "python3 tools/pack.py"
+  },
+  "keywords": [],
+  "author": "MilkdromedaStudios",
+  "license": "ISC",
+  "devDependencies": {
+    "@minecraft/server": "^2.9.0",
+    "@minecraft/server-ui": "^2.2.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}

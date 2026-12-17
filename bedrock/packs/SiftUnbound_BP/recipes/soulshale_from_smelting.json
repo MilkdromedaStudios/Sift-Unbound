@@ -1,0 +1,21 @@
+{
+	"format_version": "1.20.10",
+	"minecraft:recipe_furnace": {
+		"description": {
+			"identifier": "sift_unbound:soulshale_from_smelting"
+		},
+		"tags": [
+			"furnace"
+		],
+		"input": {
+			"item": "sift_unbound:cobbled_soulshale"
+		},
+		"output": {
+			"item": "sift_unbound:soulshale",
+			"count": 1
+		},
+		"unlock": {
+			"context": "AlwaysUnlocked"
+		}
+	}
+}

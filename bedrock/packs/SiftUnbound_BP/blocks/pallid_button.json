@@ -1,0 +1,273 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:pallid_button",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.buttons"
+			},
+			"states": {
+				"sift_unbound:pressed": [
+					false,
+					true
+				]
+			},
+			"traits": {
+				"minecraft:placement_position": {
+					"enabled_states": [
+						"minecraft:block_face"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:pallid_button.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.5
+			},
+			"minecraft:tags": [
+				"wood",
+				"button"
+			],
+			"minecraft:geometry": {
+				"identifier": "geometry.sift_unbound.button",
+				"bone_visibility": {
+					"button": "!q.block_state('sift_unbound:pressed')",
+					"pressed": "q.block_state('sift_unbound:pressed')"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_pallid_planks",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:collision_box": false,
+			"sift_unbound:button": {},
+			"minecraft:redstone_producer": {
+				"power": 0
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:placement_filter": {
+				"conditions": [
+					{
+						"allowed_faces": [
+							"up",
+							"down",
+							"north",
+							"south",
+							"east",
+							"west"
+						]
+					}
+				]
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'up'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3,
+							0,
+							-2
+						],
+						"size": [
+							6,
+							2,
+							4
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'up' && q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "down"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'down'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							180,
+							0,
+							0
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3,
+							14,
+							-2
+						],
+						"size": [
+							6,
+							2,
+							4
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'down' && q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "up"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'north'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							-90,
+							0,
+							0
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3,
+							6,
+							6
+						],
+						"size": [
+							6,
+							4,
+							2
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'north' && q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "south"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'south'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							90,
+							0,
+							0
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-3,
+							6,
+							-8
+						],
+						"size": [
+							6,
+							4,
+							2
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'south' && q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "north"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'east'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							-90
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							6,
+							-3
+						],
+						"size": [
+							2,
+							4,
+							6
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'east' && q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "west"
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'west'",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							90
+						]
+					},
+					"minecraft:selection_box": {
+						"origin": [
+							6,
+							6,
+							-3
+						],
+						"size": [
+							2,
+							4,
+							6
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:block_face') == 'west' && q.block_state('sift_unbound:pressed')",
+				"components": {
+					"minecraft:redstone_producer": {
+						"power": 15,
+						"strongly_powered_face": "east"
+					}
+				}
+			}
+		]
+	}
+}

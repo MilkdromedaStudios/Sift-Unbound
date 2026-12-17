@@ -1,0 +1,44 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:sift_grass_block",
+			"menu_category": {
+				"category": "nature"
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:sift_grass_block.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.6
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.6
+			},
+			"minecraft:map_color": "#f27fa5",
+			"minecraft:tags": [
+				"minecraft:is_shovel_item_destructible",
+				"grass",
+				"dirt",
+				"sift_unbound:sift_ground"
+			],
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/sift_grass_block.json",
+			"minecraft:geometry": "minecraft:geometry.full_block",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_sift_grass_block_side",
+					"render_method": "opaque"
+				},
+				"up": {
+					"texture": "sift_unbound_sift_grass_block_top",
+					"render_method": "opaque"
+				},
+				"down": {
+					"texture": "sift_unbound_sift_soil",
+					"render_method": "opaque"
+				}
+			},
+			"sift_unbound:grass": {}
+		}
+	}
+}

@@ -1,0 +1,297 @@
+{
+	"format_version": "1.26.0",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "sift_unbound:nuzzle",
+			"is_spawnable": true,
+			"is_summonable": true,
+			"properties": {
+				"sift_unbound:attack": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"sift_unbound:special": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"sift_unbound:extra": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"sift_unbound:sing": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"sift_unbound:progress": {
+					"type": "float",
+					"range": [
+						0.0,
+						1.0
+					],
+					"default": 0.0,
+					"client_sync": true
+				},
+				"sift_unbound:flag": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"sift_unbound:enraged": {
+					"type": "bool",
+					"default": false,
+					"client_sync": true
+				},
+				"sift_unbound:variant": {
+					"type": "int",
+					"range": [
+						0,
+						2
+					],
+					"default": 0,
+					"client_sync": true
+				}
+			}
+		},
+		"components": {
+			"minecraft:type_family": {
+				"family": [
+					"nuzzle",
+					"sift",
+					"animal"
+				]
+			},
+			"minecraft:health": {
+				"value": 10,
+				"max": 10
+			},
+			"minecraft:collision_box": {
+				"width": 0.9,
+				"height": 1.2
+			},
+			"minecraft:physics": {},
+			"minecraft:pushable": {
+				"is_pushable": true,
+				"is_pushable_by_piston": true
+			},
+			"minecraft:nameable": {},
+			"minecraft:jump.static": {},
+			"minecraft:breathable": {
+				"total_supply": 15,
+				"suffocate_time": 0
+			},
+			"minecraft:loot": {
+				"table": "loot_tables/sift_unbound/entities/nuzzle.json"
+			},
+			"minecraft:conditional_bandwidth_optimization": {},
+			"minecraft:movement": {
+				"value": 0.23
+			},
+			"minecraft:movement.basic": {},
+			"minecraft:navigation.walk": {
+				"can_path_over_water": true,
+				"avoid_water": true,
+				"avoid_damage_blocks": true,
+				"can_open_doors": false,
+				"can_pass_doors": true
+			},
+			"minecraft:healable": {
+				"items": [
+					{
+						"item": "sift_unbound:short_sift_grass",
+						"heal_amount": 2
+					},
+					{
+						"item": "sift_unbound:tall_sift_grass",
+						"heal_amount": 2
+					}
+				]
+			},
+			"minecraft:experience_reward": {
+				"on_bred": "math.random_integer(1, 7)",
+				"on_death": "q.last_hit_by_player ? math.random_integer(1, 3) : 0"
+			},
+			"minecraft:behavior.float": {
+				"priority": 0
+			},
+			"minecraft:behavior.random_stroll": {
+				"priority": 6,
+				"speed_multiplier": 0.8
+			},
+			"minecraft:behavior.look_at_player": {
+				"priority": 7,
+				"look_distance": 8.0,
+				"probability": 0.02
+			},
+			"minecraft:behavior.random_look_around": {
+				"priority": 8
+			},
+			"minecraft:behavior.panic": {
+				"priority": 1,
+				"speed_multiplier": 1.4
+			},
+			"minecraft:behavior.breed": {
+				"priority": 2,
+				"speed_multiplier": 1.0
+			},
+			"minecraft:behavior.tempt": {
+				"priority": 3,
+				"speed_multiplier": 1.1,
+				"items": [
+					"sift_unbound:short_sift_grass",
+					"sift_unbound:tall_sift_grass"
+				]
+			},
+			"minecraft:behavior.follow_parent": {
+				"priority": 4,
+				"speed_multiplier": 1.1
+			},
+			"minecraft:interact": {
+				"interactions": [
+					{
+						"on_interact": {
+							"filters": {
+								"all_of": [
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "player"
+									},
+									{
+										"test": "has_equipment",
+										"domain": "hand",
+										"subject": "other",
+										"value": "minecraft:shears"
+									}
+								]
+							}
+						},
+						"interact_text": "action.interact.shear",
+						"swing": true
+					}
+				]
+			}
+		},
+		"component_groups": {
+			"sift_unbound:baby": {
+				"minecraft:is_baby": {},
+				"minecraft:scale": {
+					"value": 0.5
+				},
+				"minecraft:ageable": {
+					"duration": 1200,
+					"feed_items": [
+						"sift_unbound:short_sift_grass",
+						"sift_unbound:tall_sift_grass"
+					],
+					"grow_up": {
+						"event": "sift_unbound:grow_up",
+						"target": "self"
+					}
+				}
+			},
+			"sift_unbound:adult": {
+				"minecraft:breedable": {
+					"require_tame": false,
+					"breed_items": [
+						{
+							"item": "sift_unbound:short_sift_grass"
+						},
+						{
+							"item": "sift_unbound:tall_sift_grass"
+						}
+					],
+					"breeds_with": {
+						"sift_unbound:nuzzle": {
+							"event": "minecraft:entity_born",
+							"target": "baby"
+						}
+					}
+				}
+			},
+			"sift_unbound:sheared": {}
+		},
+		"events": {
+			"minecraft:entity_born": {
+				"add": {
+					"component_groups": [
+						"sift_unbound:baby"
+					]
+				}
+			},
+			"minecraft:entity_spawned": {
+				"randomize": [
+					{
+						"weight": 95,
+						"add": {
+							"component_groups": [
+								"sift_unbound:adult"
+							]
+						}
+					},
+					{
+						"weight": 5,
+						"add": {
+							"component_groups": [
+								"sift_unbound:baby"
+							]
+						}
+					}
+				]
+			},
+			"sift_unbound:grow_up": {
+				"remove": {
+					"component_groups": [
+						"sift_unbound:baby"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"sift_unbound:adult"
+					]
+				}
+			},
+			"sift_unbound:make_baby": {
+				"remove": {
+					"component_groups": [
+						"sift_unbound:adult"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"sift_unbound:baby"
+					]
+				}
+			},
+			"sift_unbound:shear": {
+				"set_property": {
+					"sift_unbound:flag": true
+				}
+			},
+			"sift_unbound:regrow": {
+				"set_property": {
+					"sift_unbound:flag": false
+				}
+			}
+		}
+	}
+}

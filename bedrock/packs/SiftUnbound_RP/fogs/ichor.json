@@ -1,0 +1,22 @@
+{
+	"format_version": "1.16.100",
+	"minecraft:fog_settings": {
+		"description": {
+			"identifier": "sift_unbound:ichor"
+		},
+		"distance": {
+			"air": {
+				"fog_start": 0,
+				"fog_end": 6,
+				"fog_color": "#2fa7b4",
+				"render_distance_type": "fixed"
+			},
+			"weather": {
+				"fog_start": 0,
+				"fog_end": 6,
+				"fog_color": "#2fa7b4",
+				"render_distance_type": "fixed"
+			}
+		}
+	}
+}

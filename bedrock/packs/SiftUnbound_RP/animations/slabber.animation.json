@@ -1,0 +1,57 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.sift_unbound.slabber.main": {
+			"loop": true,
+			"bones": {
+				"shell": {
+					"position": [
+						0,
+						"-(((v.flag ? 24.0 : 21.0 + math.sin((v.walk*0.5)*57.29578)*0.3*v.speed) - 21))",
+						0
+					]
+				},
+				"head": {
+					"position": [
+						0,
+						"-(((v.flag ? 22.5 : 19.5) - 19.5))",
+						"(v.flag ? -2.5 : -6.0) - -6"
+					],
+					"rotation": [
+						"(v.flag ? 0.0 : (q.target_x_rotation/57.29578))*57.29578",
+						"(v.flag ? 0.0 : (q.target_y_rotation/57.29578))*57.29578",
+						0
+					]
+				},
+				"leg0": {
+					"rotation": [
+						0,
+						0,
+						"(math.cos((v.walk*0.9)*57.29578)*0.4*v.speed)*57.29578"
+					]
+				},
+				"leg1": {
+					"rotation": [
+						0,
+						0,
+						"(math.cos((v.walk*0.9 + 3.14159)*57.29578)*0.4*v.speed)*57.29578"
+					]
+				},
+				"leg2": {
+					"rotation": [
+						0,
+						0,
+						"(math.cos((v.walk*0.9 + 3.14159)*57.29578)*0.4*v.speed)*57.29578"
+					]
+				},
+				"leg3": {
+					"rotation": [
+						0,
+						0,
+						"(math.cos((v.walk*0.9)*57.29578)*0.4*v.speed)*57.29578"
+					]
+				}
+			}
+		}
+	}
+}

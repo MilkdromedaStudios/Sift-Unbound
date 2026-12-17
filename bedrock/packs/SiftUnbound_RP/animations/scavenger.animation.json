@@ -1,0 +1,52 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.sift_unbound.scavenger.main": {
+			"loop": true,
+			"bones": {
+				"left_leg": {
+					"rotation": [
+						"((math.cos((v.walk*0.6662)*57.29578)*v.speed))*57.29578",
+						0,
+						0
+					]
+				},
+				"right_leg": {
+					"rotation": [
+						"(-(math.cos((v.walk*0.6662)*57.29578)*v.speed))*57.29578",
+						0,
+						0
+					]
+				},
+				"left_arm": {
+					"rotation": [
+						"(-(math.cos((v.walk*0.6662)*57.29578)*v.speed)*0.6 + (math.sin((v.t*0.08)*57.29578)*0.05) - v.attack*1.5)*57.29578",
+						0,
+						"(0.1 + v.attack*0.25)*57.29578"
+					]
+				},
+				"right_arm": {
+					"rotation": [
+						"((math.cos((v.walk*0.6662)*57.29578)*v.speed)*0.6 - (math.sin((v.t*0.08)*57.29578)*0.05) - v.attack*1.5)*57.29578",
+						0,
+						"(-0.1 - v.attack*0.25)*57.29578"
+					]
+				},
+				"cage": {
+					"rotation": [
+						"(0.22 - v.special*0.35)*57.29578 - 12.6051",
+						0,
+						0
+					]
+				},
+				"head": {
+					"rotation": [
+						"((q.target_x_rotation/57.29578) - v.special*0.3)*57.29578",
+						"((q.target_y_rotation/57.29578))*57.29578",
+						0
+					]
+				}
+			}
+		}
+	}
+}
