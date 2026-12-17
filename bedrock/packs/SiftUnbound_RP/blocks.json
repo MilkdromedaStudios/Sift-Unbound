@@ -1,0 +1,136 @@
+{
+	"format_version": [
+		1,
+		1,
+		0
+	],
+	"sift_unbound:chiseled_soulshale": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:cobbled_soulshale": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:cobbled_soulshale_slab": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:cobbled_soulshale_stairs": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:cobbled_soulshale_wall": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:dark_sift_sculk": {
+		"sound": "sculk"
+	},
+	"sift_unbound:husk_shell": {
+		"sound": "bone_block"
+	},
+	"sift_unbound:lullaby_bloom": {
+		"sound": "grass"
+	},
+	"sift_unbound:pallid_button": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_door": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_fence": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_fence_gate": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_leaves": {
+		"sound": "cherry_leaves"
+	},
+	"sift_unbound:pallid_log": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_planks": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_pressure_plate": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_sapling": {
+		"sound": "grass"
+	},
+	"sift_unbound:pallid_slab": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_stairs": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_trapdoor": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:pallid_wood": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:polished_soulshale": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:polished_soulshale_slab": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:polished_soulshale_stairs": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:polished_soulshale_wall": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:short_sift_grass": {
+		"sound": "grass"
+	},
+	"sift_unbound:sift_grass_block": {
+		"sound": "grass"
+	},
+	"sift_unbound:sift_portal": {
+		"sound": "glass"
+	},
+	"sift_unbound:sift_sand": {
+		"sound": "sand"
+	},
+	"sift_unbound:sift_sculk": {
+		"sound": "sculk"
+	},
+	"sift_unbound:sift_soil": {
+		"sound": "gravel"
+	},
+	"sift_unbound:soul_shard_block": {
+		"sound": "amethyst_block"
+	},
+	"sift_unbound:soul_shard_ore": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:soul_water": {
+		"sound": "glass"
+	},
+	"sift_unbound:soulshale": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:soulshale_brick_slab": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:soulshale_brick_stairs": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:soulshale_brick_wall": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:soulshale_bricks": {
+		"sound": "deepslate"
+	},
+	"sift_unbound:stripped_pallid_log": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:stripped_pallid_wood": {
+		"sound": "cherry_wood"
+	},
+	"sift_unbound:tall_sift_grass": {
+		"sound": "grass"
+	},
+	"sift_unbound:teal_sprouts": {
+		"sound": "grass"
+	}
+}

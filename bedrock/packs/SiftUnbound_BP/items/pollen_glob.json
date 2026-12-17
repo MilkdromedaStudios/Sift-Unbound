@@ -1,0 +1,35 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:pollen_glob",
+			"menu_category": {
+				"category": "items"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_pollen_glob"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "item.sift_unbound:pollen_glob.name"
+			},
+			"minecraft:max_stack_size": 16,
+			"minecraft:throwable": {
+				"do_swing_animation": true,
+				"launch_power_scale": 1.0,
+				"max_launch_power": 1.0
+			},
+			"minecraft:projectile": {
+				"projectile_entity": "sift_unbound:pollen_glob"
+			},
+			"minecraft:cooldown": {
+				"category": "sift_unbound:pollen_glob",
+				"duration": 1.0,
+				"type": "use"
+			}
+		}
+	}
+}

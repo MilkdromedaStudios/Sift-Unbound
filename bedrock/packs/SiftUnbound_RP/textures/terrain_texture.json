@@ -1,0 +1,104 @@
+{
+	"resource_pack_name": "sift_unbound",
+	"texture_name": "atlas.terrain",
+	"padding": 8,
+	"num_mip_levels": 4,
+	"texture_data": {
+		"sift_unbound_chiseled_soulshale": {
+			"textures": "textures/blocks/sift_unbound/chiseled_soulshale"
+		},
+		"sift_unbound_cobbled_soulshale": {
+			"textures": "textures/blocks/sift_unbound/cobbled_soulshale"
+		},
+		"sift_unbound_dark_sift_sculk": {
+			"textures": "textures/blocks/sift_unbound/dark_sift_sculk"
+		},
+		"sift_unbound_husk_shell": {
+			"textures": "textures/blocks/sift_unbound/husk_shell"
+		},
+		"sift_unbound_husk_shell_top": {
+			"textures": "textures/blocks/sift_unbound/husk_shell_top"
+		},
+		"sift_unbound_lullaby_bloom": {
+			"textures": "textures/blocks/sift_unbound/lullaby_bloom"
+		},
+		"sift_unbound_pallid_door_bottom": {
+			"textures": "textures/blocks/sift_unbound/pallid_door_bottom"
+		},
+		"sift_unbound_pallid_door_top": {
+			"textures": "textures/blocks/sift_unbound/pallid_door_top"
+		},
+		"sift_unbound_pallid_leaves": {
+			"textures": "textures/blocks/sift_unbound/pallid_leaves"
+		},
+		"sift_unbound_pallid_log": {
+			"textures": "textures/blocks/sift_unbound/pallid_log"
+		},
+		"sift_unbound_pallid_log_top": {
+			"textures": "textures/blocks/sift_unbound/pallid_log_top"
+		},
+		"sift_unbound_pallid_planks": {
+			"textures": "textures/blocks/sift_unbound/pallid_planks"
+		},
+		"sift_unbound_pallid_sapling": {
+			"textures": "textures/blocks/sift_unbound/pallid_sapling"
+		},
+		"sift_unbound_pallid_trapdoor": {
+			"textures": "textures/blocks/sift_unbound/pallid_trapdoor"
+		},
+		"sift_unbound_polished_soulshale": {
+			"textures": "textures/blocks/sift_unbound/polished_soulshale"
+		},
+		"sift_unbound_short_sift_grass": {
+			"textures": "textures/blocks/sift_unbound/short_sift_grass"
+		},
+		"sift_unbound_sift_grass_block_side": {
+			"textures": "textures/blocks/sift_unbound/sift_grass_block_side"
+		},
+		"sift_unbound_sift_grass_block_top": {
+			"textures": "textures/blocks/sift_unbound/sift_grass_block_top"
+		},
+		"sift_unbound_sift_portal": {
+			"textures": "textures/blocks/sift_unbound/sift_portal"
+		},
+		"sift_unbound_sift_sand": {
+			"textures": "textures/blocks/sift_unbound/sift_sand"
+		},
+		"sift_unbound_sift_sculk": {
+			"textures": "textures/blocks/sift_unbound/sift_sculk"
+		},
+		"sift_unbound_sift_soil": {
+			"textures": "textures/blocks/sift_unbound/sift_soil"
+		},
+		"sift_unbound_soul_shard_block": {
+			"textures": "textures/blocks/sift_unbound/soul_shard_block"
+		},
+		"sift_unbound_soul_shard_ore": {
+			"textures": "textures/blocks/sift_unbound/soul_shard_ore"
+		},
+		"sift_unbound_soul_water_still": {
+			"textures": "textures/blocks/sift_unbound/soul_water_still"
+		},
+		"sift_unbound_soulshale": {
+			"textures": "textures/blocks/sift_unbound/soulshale"
+		},
+		"sift_unbound_soulshale_bricks": {
+			"textures": "textures/blocks/sift_unbound/soulshale_bricks"
+		},
+		"sift_unbound_stripped_pallid_log": {
+			"textures": "textures/blocks/sift_unbound/stripped_pallid_log"
+		},
+		"sift_unbound_stripped_pallid_log_top": {
+			"textures": "textures/blocks/sift_unbound/stripped_pallid_log_top"
+		},
+		"sift_unbound_tall_sift_grass_bottom": {
+			"textures": "textures/blocks/sift_unbound/tall_sift_grass_bottom"
+		},
+		"sift_unbound_tall_sift_grass_top": {
+			"textures": "textures/blocks/sift_unbound/tall_sift_grass_top"
+		},
+		"sift_unbound_teal_sprouts": {
+			"textures": "textures/blocks/sift_unbound/teal_sprouts"
+		}
+	}
+}

@@ -1,0 +1,30 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:pallid_door",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.door"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_pallid_door"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "tile.sift_unbound:pallid_door.name"
+			},
+			"minecraft:block_placer": {
+				"block": "sift_unbound:pallid_door",
+				"replace_block_item": true
+			},
+			"minecraft:max_stack_size": 64,
+			"minecraft:fuel": {
+				"duration": 10
+			}
+		}
+	}
+}

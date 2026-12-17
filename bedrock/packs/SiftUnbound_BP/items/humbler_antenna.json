@@ -1,0 +1,56 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:humbler_antenna",
+			"menu_category": {
+				"category": "equipment",
+				"group": "minecraft:itemGroup.name.helmet"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_humbler_antenna"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "item.sift_unbound:humbler_antenna.name"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:wearable": {
+				"slot": "slot.armor.head",
+				"protection": 3
+			},
+			"minecraft:durability": {
+				"max_durability": 264
+			},
+			"minecraft:enchantable": {
+				"slot": "armor_head",
+				"value": 12
+			},
+			"minecraft:repairable": {
+				"repair_items": [
+					{
+						"items": [
+							"sift_unbound:husk_shell"
+						],
+						"repair_amount": "context.other->q.remaining_durability + 0.05 * context.other->q.max_durability"
+					},
+					{
+						"items": [
+							"sift_unbound:humbler_antenna"
+						],
+						"repair_amount": "context.other->q.remaining_durability + 0.12 * context.other->q.max_durability"
+					}
+				]
+			},
+			"minecraft:tags": {
+				"tags": [
+					"minecraft:is_armor",
+					"sift_unbound:humbler_armor"
+				]
+			}
+		}
+	}
+}

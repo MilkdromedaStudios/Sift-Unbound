@@ -1,0 +1,56 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:monarch_talons",
+			"menu_category": {
+				"category": "equipment",
+				"group": "minecraft:itemGroup.name.boots"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_monarch_talons"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "item.sift_unbound:monarch_talons.name"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:wearable": {
+				"slot": "slot.armor.feet",
+				"protection": 3
+			},
+			"minecraft:durability": {
+				"max_durability": 429
+			},
+			"minecraft:enchantable": {
+				"slot": "armor_feet",
+				"value": 15
+			},
+			"minecraft:repairable": {
+				"repair_items": [
+					{
+						"items": [
+							"sift_unbound:monarch_feather"
+						],
+						"repair_amount": "context.other->q.remaining_durability + 0.05 * context.other->q.max_durability"
+					},
+					{
+						"items": [
+							"sift_unbound:monarch_talons"
+						],
+						"repair_amount": "context.other->q.remaining_durability + 0.12 * context.other->q.max_durability"
+					}
+				]
+			},
+			"minecraft:tags": {
+				"tags": [
+					"minecraft:is_armor",
+					"sift_unbound:monarch_armor"
+				]
+			}
+		}
+	}
+}

@@ -1,0 +1,2378 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:cobbled_soulshale_stairs",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.stairs"
+			},
+			"traits": {
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:corner_and_cardinal_direction"
+					],
+					"blocks_to_corner_with": [
+						"sift_unbound:cobbled_soulshale_stairs",
+						"sift_unbound:polished_soulshale_stairs",
+						"sift_unbound:soulshale_brick_stairs",
+						"sift_unbound:pallid_stairs"
+					]
+				},
+				"minecraft:placement_position": {
+					"enabled_states": [
+						"minecraft:vertical_half"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:cobbled_soulshale_stairs.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 3.5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 6
+			},
+			"minecraft:map_color": "#4c7f99",
+			"minecraft:tags": [
+				"minecraft:is_pickaxe_item_destructible",
+				"minecraft:stone",
+				"sift_unbound:soulshale"
+			],
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/cobbled_soulshale_stairs.json",
+			"minecraft:geometry": "geometry.sift_unbound.stairs",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_cobbled_soulshale",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:support": {
+				"shape": "stair"
+			}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'none' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": true,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								8
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'inner_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": true
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								8
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": true,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'inner_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": true,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": true,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								8
+							],
+							"max": [
+								8,
+								16,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'outer_left' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": true,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								8
+							],
+							"max": [
+								8,
+								8,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'bottom'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": true,
+							"top": false,
+							"nw_hi": true,
+							"nw_lo": false,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								8,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								8,
+								16,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('minecraft:corner') == 'outer_right' && q.block_state('minecraft:vertical_half') == 'top'",
+				"components": {
+					"minecraft:geometry": {
+						"identifier": "geometry.sift_unbound.stairs",
+						"bone_visibility": {
+							"bottom": false,
+							"top": true,
+							"nw_hi": false,
+							"nw_lo": true,
+							"ne_hi": false,
+							"ne_lo": false,
+							"sw_hi": false,
+							"sw_lo": false,
+							"se_hi": false,
+							"se_lo": false
+						}
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								8,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								8,
+								8,
+								8
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

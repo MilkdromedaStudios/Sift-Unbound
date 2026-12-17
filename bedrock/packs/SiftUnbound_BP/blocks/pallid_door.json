@@ -1,0 +1,693 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:pallid_door",
+			"menu_category": {
+				"category": "none",
+				"is_hidden_in_commands": false
+			},
+			"states": {
+				"sift_unbound:open": [
+					false,
+					true
+				],
+				"sift_unbound:hinge_right": [
+					false,
+					true
+				]
+			},
+			"traits": {
+				"minecraft:multi_block": {
+					"enabled_states": [
+						"minecraft:multi_block_part"
+					],
+					"direction": "up",
+					"parts": 2
+				},
+				"minecraft:placement_direction": {
+					"enabled_states": [
+						"minecraft:cardinal_direction"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:pallid_door.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 3.0
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 3.0
+			},
+			"minecraft:map_color": "#ffffff",
+			"minecraft:tags": [
+				"minecraft:is_axe_item_destructible",
+				"wood",
+				"door"
+			],
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/pallid_door.json",
+			"minecraft:geometry": "geometry.sift_unbound.door",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_pallid_door_bottom",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"sift_unbound:door": {}
+		},
+		"permutations": [
+			{
+				"condition": "q.block_state('minecraft:multi_block_part') == 1",
+				"components": {
+					"minecraft:material_instances": {
+						"*": {
+							"texture": "sift_unbound_pallid_door_top",
+							"render_method": "alpha_test"
+						}
+					},
+					"minecraft:loot": "loot_tables/sift_unbound/blocks/empty.json"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								13
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							5
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								13
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							5
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								3,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'north' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								13,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							5,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								3,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								3,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								3
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'east' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								13
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							5
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								3
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								3
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								13,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							5,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'south' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							-90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								3,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								13,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							5,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('sift_unbound:open') == false && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							90,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								13,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							5,
+							0,
+							-8
+						],
+						"size": [
+							3,
+							16,
+							16
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == false",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							0,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								13
+							],
+							"max": [
+								16,
+								16,
+								16
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							5
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					},
+					"minecraft:geometry": "geometry.sift_unbound.door_flipped"
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:cardinal_direction') == 'west' && q.block_state('sift_unbound:open') == true && q.block_state('sift_unbound:hinge_right') == true",
+				"components": {
+					"minecraft:transformation": {
+						"rotation": [
+							0,
+							180,
+							0
+						]
+					},
+					"minecraft:collision_box": [
+						{
+							"min": [
+								0,
+								0,
+								0
+							],
+							"max": [
+								16,
+								16,
+								3
+							]
+						}
+					],
+					"minecraft:selection_box": {
+						"origin": [
+							-8,
+							0,
+							-8
+						],
+						"size": [
+							16,
+							16,
+							3
+						]
+					}
+				}
+			}
+		]
+	}
+}

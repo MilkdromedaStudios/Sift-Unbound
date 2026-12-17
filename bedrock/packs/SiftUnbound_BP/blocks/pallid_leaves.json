@@ -1,0 +1,46 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:pallid_leaves",
+			"menu_category": {
+				"category": "nature",
+				"group": "minecraft:itemGroup.name.leaves"
+			},
+			"states": {
+				"sift_unbound:persistent": [
+					false,
+					true
+				]
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:pallid_leaves.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 0.2
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 0.2
+			},
+			"minecraft:map_color": "#6699d8",
+			"minecraft:tags": [
+				"minecraft:is_hoe_item_destructible",
+				"leaves"
+			],
+			"minecraft:flammable": {
+				"catch_chance_modifier": 30,
+				"destroy_chance_modifier": 60
+			},
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/empty.json",
+			"minecraft:geometry": "minecraft:geometry.full_block",
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_pallid_leaves",
+					"render_method": "alpha_test"
+				}
+			},
+			"minecraft:light_dampening": 1,
+			"sift_unbound:leaves": {}
+		}
+	}
+}

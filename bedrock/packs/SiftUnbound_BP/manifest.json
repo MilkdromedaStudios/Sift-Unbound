@@ -1,0 +1,65 @@
+{
+	"format_version": 2,
+	"header": {
+		"name": "pack.name",
+		"description": "pack.description",
+		"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00001",
+		"version": [
+			1,
+			0,
+			0
+		],
+		"min_engine_version": [
+			1,
+			26,
+			30
+		]
+	},
+	"modules": [
+		{
+			"type": "data",
+			"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00002",
+			"version": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"type": "script",
+			"language": "javascript",
+			"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00003",
+			"version": [
+				1,
+				0,
+				0
+			],
+			"entry": "scripts/main.js"
+		}
+	],
+	"dependencies": [
+		{
+			"uuid": "b6f1c2d0-5a1e-4c55-9b0e-51f7a1d00004",
+			"version": [
+				1,
+				0,
+				0
+			]
+		},
+		{
+			"module_name": "@minecraft/server",
+			"version": "2.9.0"
+		},
+		{
+			"module_name": "@minecraft/server-ui",
+			"version": "2.2.0"
+		}
+	],
+	"metadata": {
+		"authors": [
+			"MilkdromedaStudios"
+		],
+		"license": "See LICENSE",
+		"product_type": "addon"
+	}
+}

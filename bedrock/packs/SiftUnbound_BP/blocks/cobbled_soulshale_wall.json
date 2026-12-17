@@ -1,0 +1,736 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:cobbled_soulshale_wall",
+			"menu_category": {
+				"category": "construction",
+				"group": "minecraft:itemGroup.name.walls"
+			},
+			"traits": {
+				"minecraft:connection": {
+					"enabled_states": [
+						"minecraft:cardinal_connections"
+					]
+				}
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:cobbled_soulshale_wall.name",
+			"minecraft:destructible_by_mining": {
+				"base_time_to_destroy": 3.5
+			},
+			"minecraft:destructible_by_explosion": {
+				"explosion_resistance": 6
+			},
+			"minecraft:map_color": "#4c7f99",
+			"minecraft:tags": [
+				"minecraft:is_pickaxe_item_destructible",
+				"minecraft:stone",
+				"sift_unbound:soulshale",
+				"minecraft:wall"
+			],
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/cobbled_soulshale_wall.json",
+			"minecraft:geometry": {
+				"identifier": "geometry.sift_unbound.wall",
+				"bone_visibility": {
+					"post": "!(q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_west')) && !(q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_west') && !q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_south'))",
+					"north": "q.block_state('minecraft:connection_north')",
+					"east": "q.block_state('minecraft:connection_east')",
+					"south": "q.block_state('minecraft:connection_south')",
+					"west": "q.block_state('minecraft:connection_west')"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_cobbled_soulshale",
+					"render_method": "opaque"
+				}
+			},
+			"minecraft:connection_rule": {
+				"accepts_connections_from": "all"
+			},
+			"minecraft:selection_box": {
+				"origin": [
+					-4,
+					0,
+					-4
+				],
+				"size": [
+					8,
+					16,
+					8
+				]
+			},
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "obstruct_rain"
+			}
+		},
+		"permutations": [
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && !q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && !q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && !q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "!q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			},
+			{
+				"condition": "q.block_state('minecraft:connection_north') && q.block_state('minecraft:connection_east') && q.block_state('minecraft:connection_south') && q.block_state('minecraft:connection_west')",
+				"components": {
+					"minecraft:collision_box": [
+						{
+							"min": [
+								4,
+								0,
+								4
+							],
+							"max": [
+								12,
+								24,
+								12
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								0
+							],
+							"max": [
+								11,
+								24,
+								8
+							]
+						},
+						{
+							"min": [
+								8,
+								0,
+								5
+							],
+							"max": [
+								16,
+								24,
+								11
+							]
+						},
+						{
+							"min": [
+								5,
+								0,
+								8
+							],
+							"max": [
+								11,
+								24,
+								16
+							]
+						},
+						{
+							"min": [
+								0,
+								0,
+								5
+							],
+							"max": [
+								8,
+								24,
+								11
+							]
+						}
+					]
+				}
+			}
+		]
+	}
+}

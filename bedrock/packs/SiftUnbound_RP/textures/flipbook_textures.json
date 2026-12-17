@@ -1,0 +1,14 @@
+[
+	{
+		"flipbook_texture": "textures/blocks/sift_unbound/sift_portal",
+		"atlas_tile": "sift_unbound_sift_portal",
+		"ticks_per_frame": 2,
+		"blend_frames": true
+	},
+	{
+		"flipbook_texture": "textures/blocks/sift_unbound/soul_water_still",
+		"atlas_tile": "sift_unbound_soul_water_still",
+		"ticks_per_frame": 3,
+		"blend_frames": true
+	}
+]

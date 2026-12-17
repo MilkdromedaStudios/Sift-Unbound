@@ -1,0 +1,19 @@
+{
+	"pools": [
+		{
+			"rolls": 1,
+			"entries": [
+				{
+					"type": "item",
+					"name": "sift_unbound:pallid_door",
+					"weight": 1,
+					"functions": [
+						{
+							"function": "explosion_decay"
+						}
+					]
+				}
+			]
+		}
+	]
+}

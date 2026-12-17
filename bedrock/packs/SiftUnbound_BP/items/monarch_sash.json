@@ -1,0 +1,56 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:item": {
+		"description": {
+			"identifier": "sift_unbound:monarch_sash",
+			"menu_category": {
+				"category": "equipment",
+				"group": "minecraft:itemGroup.name.leggings"
+			}
+		},
+		"components": {
+			"minecraft:icon": {
+				"textures": {
+					"default": "sift_unbound_monarch_sash"
+				}
+			},
+			"minecraft:display_name": {
+				"value": "item.sift_unbound:monarch_sash.name"
+			},
+			"minecraft:max_stack_size": 1,
+			"minecraft:wearable": {
+				"slot": "slot.armor.legs",
+				"protection": 6
+			},
+			"minecraft:durability": {
+				"max_durability": 495
+			},
+			"minecraft:enchantable": {
+				"slot": "armor_legs",
+				"value": 15
+			},
+			"minecraft:repairable": {
+				"repair_items": [
+					{
+						"items": [
+							"sift_unbound:monarch_feather"
+						],
+						"repair_amount": "context.other->q.remaining_durability + 0.05 * context.other->q.max_durability"
+					},
+					{
+						"items": [
+							"sift_unbound:monarch_sash"
+						],
+						"repair_amount": "context.other->q.remaining_durability + 0.12 * context.other->q.max_durability"
+					}
+				]
+			},
+			"minecraft:tags": {
+				"tags": [
+					"minecraft:is_armor",
+					"sift_unbound:monarch_armor"
+				]
+			}
+		}
+	}
+}

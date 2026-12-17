@@ -1,0 +1,67 @@
+{
+	"format_version": "1.26.70",
+	"minecraft:block": {
+		"description": {
+			"identifier": "sift_unbound:soul_water",
+			"menu_category": {
+				"category": "none",
+				"is_hidden_in_commands": false
+			},
+			"states": {
+				"sift_unbound:level": {
+					"values": {
+						"min": 0,
+						"max": 7
+					}
+				},
+				"sift_unbound:falling": [
+					false,
+					true
+				]
+			}
+		},
+		"components": {
+			"minecraft:display_name": "tile.sift_unbound:soul_water.name",
+			"minecraft:destructible_by_mining": false,
+			"minecraft:destructible_by_explosion": false,
+			"minecraft:light_emission": 5,
+			"minecraft:light_dampening": 2,
+			"minecraft:map_color": "#4c7f99",
+			"minecraft:geometry": {
+				"identifier": "geometry.sift_unbound.ichor",
+				"bone_visibility": {
+					"l0": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 0",
+					"l1": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 1",
+					"l2": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 2",
+					"l3": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 3",
+					"l4": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 4",
+					"l5": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 5",
+					"l6": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 6",
+					"l7": "!q.block_state('sift_unbound:falling') && q.block_state('sift_unbound:level') == 7",
+					"full": "q.block_state('sift_unbound:falling')"
+				}
+			},
+			"minecraft:material_instances": {
+				"*": {
+					"texture": "sift_unbound_soul_water_still",
+					"render_method": "blend",
+					"ambient_occlusion": 0
+				}
+			},
+			"minecraft:collision_box": false,
+			"minecraft:selection_box": false,
+			"minecraft:replaceable": {},
+			"minecraft:movable": {
+				"movement_type": "popped"
+			},
+			"minecraft:loot": "loot_tables/sift_unbound/blocks/empty.json",
+			"minecraft:tags": [
+				"sift_unbound:ichor",
+				"fluid"
+			],
+			"minecraft:precipitation_interactions": {
+				"precipitation_behavior": "none"
+			}
+		}
+	}
+}
